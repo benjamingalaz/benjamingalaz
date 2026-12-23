@@ -1,26 +1,43 @@
-<img src="assets/banner.svg" width="100%" alt="Tigen. A frame-time graph that starts full of spikes and settles into a flat 16.6 ms line.">
+<img src="assets/banner.svg" width="100%" alt="Tigen. Games, code, virtualization and art. Dusk over the Andes, where the ridge is a frame-time graph that settles at 16.6 ms by the sea.">
 
-Breaking things at low level, locking them at 60 FPS, and wondering why the shader cache is compiling again.
+Hi, I'm **Tigen**, from Santiago, Chile 🇨🇱
 
-### What I actually do here
+By day I chase failures through VMware infrastructure. By night I take PC ports apart, lock them at 60 FPS, and wonder why the shader cache is compiling again.
 
-- **Low-level tinkering.** Taking apart and patching legacy PC ports with **Rust**, **C++** and **Direct3D**. Mostly texture streaming bottlenecks, background thread scheduling and frame-time spikes.
-- **System diagnostics.** Too much time inside Linux terminals, hypervisors and CLI tools, looking for the root cause instead of restarting services and praying.
-- **Hardware and audio rabbit holes.** Flat frame-time graphs (RTSS is religion), custom rig airflow, and convincing myself I need another IEM or DAC.
+The ridge up there is a frame-time graph. Spikes in the Andes, flat at the sea. That's the whole job, really.
 
-### Worth a look
+### Four things I can't leave alone
 
-| Repo | What it is |
+<table>
+<tr>
+<td width="50%" valign="top"><img src="assets/juegos.svg" width="100%" alt="Frame-time bars going from spikes to a flat line"><br><b>Games</b><br>60 FPS locked beats 144 FPS stuttering. RTSS is religion.</td>
+<td width="50%" valign="top"><img src="assets/codigo.svg" width="100%" alt="Shader tiles compiling one by one until all are cached"><br><b>Code</b><br>Rust, C++ and Direct3D. Texture streaming, thread scheduling, and shaders that compile at the worst moment.</td>
+</tr>
+<tr>
+<td width="50%" valign="top"><img src="assets/virtualizacion.svg" width="100%" alt="A host fails and its virtual machine restarts on another host"><br><b>Virtualization</b><br>vSphere, vSAN, vCenter. A host dies, the work goes on, and I want to know why it died.</td>
+<td width="50%" valign="top"><img src="assets/arte.svg" width="100%" alt="The sun setting behind a mountain ridge"><br><b>Art</b><br>Dusk palettes and interfaces. Everything on this page is drawn in code.</td>
+</tr>
+</table>
+
+### Mini boss: vCenter won't start
+
+It worked yesterday. Nobody touched anything (they always say that). What do you check first?
+
+<details><summary><b>Restart every service and pray</b></summary><br>The services go down and stay down. You now have the same problem and less uptime.</details>
+<details><summary><b>Look at the certificates</b></summary><br>Critical hit. An expired STS certificate can keep vCenter services from starting, and it expires without warning. The loot is in <a href="https://github.com/benjamingalaz/VMware-Broadcom-KBs">my KB notes</a>.</details>
+<details><summary><b>Reinstall everything</b></summary><br>It might even work. You will never know what broke, and it will be back.</details>
+
+### Inventory
+
+| Slot | Equipped |
 | --- | --- |
-| [VMware-Broadcom-KBs](https://github.com/benjamingalaz/VMware-Broadcom-KBs) | Quick reference for vCenter support cases: which check to run, which KB to open. In Spanish. |
-| [lastbeltexam](https://github.com/benjamingalaz/lastbeltexam) | Where I started: a Spring Boot and MySQL app from my web development bootcamp, 2023. |
+| Main hand | Rust, C++, Direct3D, Shell |
+| Off hand | vSphere, vSAN, vCenter, Linux |
+| Headset | Too many IEMs, one more DAC than needed |
+| Soundtrack | Industrial metal, heavy riffs, cinematic scores |
+| Consumable | Coffee |
 
-### Current loadout
+### Save files
 
-| | |
-| --- | --- |
-| **Code and graphics** | Rust, C++, Direct3D, Shell |
-| **Infrastructure** | VMware vSphere, vSAN, vCenter, Linux |
-| **Philosophy** | Stability first, always. |
-| **Soundtrack** | Industrial metal, heavy riffs and cinematic scores while debugging memory leaks |
-| **Base** | Santiago, Chile 🇨🇱 Fueled by coffee and late-night profiling sessions |
+- [VMware-Broadcom-KBs](https://github.com/benjamingalaz/VMware-Broadcom-KBs): which official article to open for each vCenter symptom. In Spanish.
+- [lastbeltexam](https://github.com/benjamingalaz/lastbeltexam): level 1. My Java final from 2023, with Spring Boot and MySQL.

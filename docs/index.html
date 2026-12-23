@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Tigen</title>
+<meta name="claude:search" content="Página personal y CV interactivo de Tigen, en español e inglés. Cuatro juguetes explican el frame-time, la caché de shaders, la alta disponibilidad y el color de un atardecer. Escena ilustrada de la cordillera al mar, con paneles de vidrio violeta.">
+<meta name="description" content="Juegos, código, virtualización y arte, explicados con cuatro cosas que puedes tocar.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:Outfit;src:url(fonts/outfit-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Bebas Neue";src:url(fonts/bebas-neue-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Barlow Condensed";src:url(fonts/barlow-condensed-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Rosa: lo elegido. Menta: lo listo. Amarillo: lo que pide atención. */
+:root{color-scheme:dark;--text:#f7f4ff;--muted:#c9bfe0;--pink:#ff6ea8;--peach:#ffb296;--mint:#5ef2c8;--warn:#ffd27a;--ink:#2b1d52;--paper:#fff4fa;--night-bg:#1c1230;--panel:#2a1d4d;--line:rgba(255,255,255,.16);--n:.1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--night-bg);color:var(--text);font:17px/1.55 Outfit,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
+h2{font-size:clamp(30px,4vw,44px);line-height:1.08;font-weight:700;text-wrap:balance}
+h3{font:700 27px/1.1 "Barlow Condensed","Arial Narrow",sans-serif}
+a{color:var(--text);text-underline-offset:4px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+.muted{color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-height:min(780px,92vh);isolation:isolate}
+.hero>svg{position:absolute;inset:0;z-index:-1;width:100%;height:100%}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:36%;z-index:-1;background:linear-gradient(transparent,var(--night-bg))}
+.night{opacity:calc(var(--n)*var(--k,1))}.stars{opacity:var(--n)}.sun{transform:translateY(calc(var(--n)*190px))}.ref{opacity:calc(.65 - var(--n)*.6)}.win{opacity:calc(.35 + var(--n)*.65)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px 20px;flex-wrap:wrap;padding:16px 0}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;padding:4px 20px;border-radius:26px;background:rgba(28,18,48,.7)}
+.top a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}.top a:hover{text-decoration:underline}
+.pill{min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:24px;background:rgba(28,18,48,.7)}
+.title{padding:clamp(16px,5vh,56px) 0 40px;text-shadow:0 2px 22px rgba(43,29,82,.65)}
+.title h1{font-size:clamp(68px,13vw,150px);line-height:.95;font-weight:800;letter-spacing:.08em}
+.title p{max-width:36ch;margin-top:12px;font-size:clamp(19px,2.2vw,25px);line-height:1.35;font-weight:500}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.tabs button{display:grid;align-content:start;gap:4px;min-height:104px;padding:16px;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:rgba(28,18,48,.8);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.tabs button:hover{border-color:var(--muted)}
+.tabs b{font:700 28px/1.05 "Barlow Condensed","Arial Narrow",sans-serif}.tabs span{font-size:15px;line-height:1.35;color:var(--muted)}
+.tabs [aria-selected=true]{border-color:var(--pink);background:#5b2a5e}.tabs [aria-selected=true] span{color:var(--paper)}
+@media(max-width:800px){.tabs{grid-template-columns:1fr 1fr}.tabs button{padding:13px}.tabs b{font-size:23px}.hero{min-height:0}.title{padding-bottom:150px}}
+</style>
+<header class="hero">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g id="art"><defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5b7fb8"/><stop offset=".42" stop-color="#a77fb6"/><stop offset=".78" stop-color="#ee8098"/><stop offset="1" stop-color="#ffc07f"/></linearGradient>
+<linearGradient id="nig" x2="0" y2="1"><stop stop-color="#140d2b"/><stop offset=".6" stop-color="#2b1d52"/><stop offset="1" stop-color="#7a3f73"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#e7809a"/><stop offset=".35" stop-color="#8e70b0"/><stop offset="1" stop-color="#4d4c8c"/></linearGradient>
+<linearGradient id="far" x2="0" y2="1"><stop stop-color="#8e70b0"/><stop offset="1" stop-color="#d9809f"/></linearGradient>
+<linearGradient id="fade" x2="0" y2="1"><stop stop-color="#1c1230" stop-opacity="0"/><stop offset="1" stop-color="#1c1230"/></linearGradient>
+<linearGradient id="ln" gradientUnits="userSpaceOnUse" x1="500" x2="1250" y1="0" y2="0"><stop stop-color="#ffd27a"/><stop offset="1" stop-color="#5ef2c8"/></linearGradient>
+<clipPath id="up"><rect width="1600" height="640"/></clipPath></defs>
+<rect width="1600" height="640" fill="url(#sky)"/><rect class="night" width="1600" height="640" fill="url(#nig)"/>
+<g class="stars" fill="#fff4fa"><circle cx="483" cy="155" r="1"/><circle cx="1477" cy="202" r="1.4"/><circle cx="317" cy="46" r="1"/><circle cx="40" cy="205" r="2"/><circle cx="592" cy="391" r="1"/><circle cx="454" cy="266" r="2"/><circle cx="737" cy="141" r="1"/><circle cx="217" cy="134" r="1"/><circle cx="52" cy="328" r="1.4"/><circle cx="556" cy="99" r="1"/><circle cx="634" cy="148" r="2"/><circle cx="1498" cy="190" r="1"/><circle cx="1240" cy="172" r="2"/><circle cx="794" cy="259" r="1"/><circle cx="364" cy="126" r="1.4"/><circle cx="573" cy="45" r="2"/><circle cx="614" cy="3" r="1.4"/><circle cx="1172" cy="360" r="1.4"/><circle cx="1567" cy="260" r="1"/><circle cx="847" cy="216" r="2"/><circle cx="590" cy="220" r="1.4"/><circle cx="330" cy="119" r="1.4"/><circle cx="531" cy="22" r="1"/><circle cx="94" cy="236" r="2"/><circle cx="574" cy="265" r="2"/><circle cx="1327" cy="241" r="2"/><circle cx="702" cy="74" r="2"/><circle cx="400" cy="34" r="1.4"/><circle cx="415" cy="325" r="2"/><circle cx="903" cy="141" r="1"/><circle cx="728" cy="223" r="2"/><circle cx="1205" cy="164" r="2"/><circle cx="1143" cy="101" r="1.4"/><circle cx="206" cy="31" r="2"/><circle cx="468" cy="142" r="2"/><circle cx="1260" cy="121" r="1"/><circle cx="678" cy="90" r="1.4"/><circle cx="940" cy="13" r="1"/><circle cx="731" cy="357" r="1"/><circle cx="585" cy="376" r="2"/><circle cx="669" cy="9" r="1.4"/><circle cx="591" cy="164" r="1"/><circle cx="1587" cy="333" r="1.4"/><circle cx="1270" cy="348" r="1"/><circle cx="600" cy="316" r="1"/><circle cx="909" cy="149" r="1"/><circle cx="512" cy="195" r="2"/><circle cx="325" cy="169" r="2"/><circle cx="19" cy="186" r="1"/><circle cx="931" cy="86" r="1.4"/><circle cx="742" cy="148" r="2"/><circle cx="198" cy="224" r="1"/><circle cx="868" cy="106" r="1"/><circle cx="121" cy="31" r="1"/><circle cx="1509" cy="86" r="2"/><circle cx="1386" cy="76" r="2"/><circle cx="83" cy="279" r="1.4"/><circle cx="1193" cy="127" r="1.4"/><circle cx="72" cy="62" r="2"/><circle cx="599" cy="396" r="1.4"/><circle cx="1334" cy="102" r="1.4"/><circle cx="413" cy="123" r="1.4"/><circle cx="840" cy="251" r="1"/><circle cx="448" cy="215" r="1.4"/><circle cx="509" cy="331" r="1.4"/><circle cx="441" cy="255" r="1"/><circle cx="64" cy="18" r="1.4"/><circle cx="518" cy="124" r="2"/><circle cx="426" cy="395" r="1"/><circle cx="854" cy="133" r="1"/><circle cx="665" cy="26" r="1.4"/><circle cx="1157" cy="59" r="2"/><circle cx="825" cy="334" r="2"/><circle cx="1469" cy="381" r="1"/><circle cx="1012" cy="198" r="1"/><circle cx="880" cy="107" r="2"/><circle cx="338" cy="172" r="1.4"/><circle cx="1345" cy="241" r="2"/><circle cx="645" cy="215" r="2"/><circle cx="440" cy="335" r="2"/></g>
+<g clip-path="url(#up)"><g class="sun"><circle cx="1240" cy="570" r="150" fill="#ffd79a" opacity=".28"/><circle cx="1240" cy="570" r="100" fill="#fff0c0"/></g></g>
+<path d="M-20 560 14 402 46 556 80 472 113 548 152 484 180 591 220 435 242 526 285 444 320 589 341 461 364 588 390 507 422 574 462 477 498 574 534 491 562 549 606 477 643 593 669 523 692 574 722 500 752 571 792 558 818 581 850 523 880 618 916 548 943 621 971 556 1010 624 1036 596 1059 614 1083 596 1115 630 1153 619 1189 636 1219 633 1246 639 1250 640 -20 640Z" fill="url(#far)"/><path d="M4 450 14 402 23 448 14 442ZM70 498 80 472 90 495 80 490ZM140 503 152 484 161 516 151 508ZM208 482 220 435 226 462 217 474ZM272 469 285 444 296 488 284 480ZM335 499 341 461 348 499 342 491ZM382 531 390 507 400 527 391 523ZM450 506 462 477 473 506 462 498ZM523 516 534 491 543 509 533 508ZM593 499 606 477 617 512 605 504ZM661 544 669 523 676 538 669 536ZM713 522 722 500 731 521 722 514ZM840 540 850 523 859 551 850 543Z" fill="#fff1f7" opacity=".85"/>
+<path d="M-20 557 33 473 61 576 99 499 128 599 166 523 205 609 233 497 271 586 318 526 345 577 388 518 431 574 467 524 503 596 548 556 576 604 622 557 661 605 692 583 727 607 758 595 786 628 820 596 869 629 905 618 940 631 981 634 1010 640 1010 640 -20 640Z" fill="#7a5a97"/>
+<rect y="640" width="1600" height="260" fill="url(#sea)"/><g class="ref" fill="#ffd79a" opacity=".6"><rect x="1163" y="658" width="153" height="5" rx="2.5"/><rect x="1149" y="675" width="183" height="5" rx="2.5"/><rect x="1141" y="692" width="198" height="5" rx="2.5"/><rect x="1150" y="709" width="180" height="5" rx="2.5"/><rect x="1181" y="726" width="117" height="5" rx="2.5"/><rect x="1160" y="743" width="159" height="5" rx="2.5"/><rect x="1179" y="760" width="123" height="5" rx="2.5"/><rect x="1172" y="777" width="135" height="5" rx="2.5"/><rect x="1195" y="794" width="89" height="5" rx="2.5"/><rect x="1193" y="811" width="94" height="5" rx="2.5"/><rect x="1190" y="828" width="101" height="5" rx="2.5"/></g>
+<rect class="night" width="1600" height="900" fill="#1d1740" style="--k:.55"/>
+<path class="pulse" d="M-20 560 14 402 46 556 80 472 113 548 152 484 180 591 220 435 242 526 285 444 320 589 341 461 364 588 390 507 422 574 462 477 498 574 534 491 562 549 606 477 643 593 669 523 692 574 722 500 752 571 792 558 818 581 850 523 880 618 916 548 943 621 971 556 1010 624 1036 596 1059 614 1083 596 1115 630 1153 619 1189 636 1219 633 1246 639 1250 640 1620 640" fill="none" stroke="url(#ln)" stroke-width="4" stroke-linejoin="round"/>
+<path d="M0 662V575H43V662ZM51 662V587H101V662ZM111 662V603H165V662ZM168 662V580H223V662ZM227 662V550H276V662ZM290 662V571H344V662ZM351 662V593H388V662ZM402 662V602H435V662ZM448 662V568H499V662ZM511 662V586H559V662ZM565 662V593H592V662ZM608 662V587H645V662ZM648 662V610H698V662ZM702 662V612H733V662ZM742 662V593H779V662ZM795 662V604H847V662ZM863 662V607H895V662Z" fill="#35265f"/><path class="win" d="M6 584h5v6h-5zM6 598h5v6h-5zM28 598h5v6h-5zM6 612h5v6h-5zM6 626h5v6h-5zM57 596h5v6h-5zM79 596h5v6h-5zM57 610h5v6h-5zM79 624h5v6h-5zM57 638h5v6h-5zM117 612h5v6h-5zM128 626h5v6h-5zM139 626h5v6h-5zM128 640h5v6h-5zM185 589h5v6h-5zM196 589h5v6h-5zM185 603h5v6h-5zM196 603h5v6h-5zM185 631h5v6h-5zM207 631h5v6h-5zM174 645h5v6h-5zM233 559h5v6h-5zM244 559h5v6h-5zM266 559h5v6h-5zM266 573h5v6h-5zM233 587h5v6h-5zM244 601h5v6h-5zM255 601h5v6h-5zM233 615h5v6h-5zM255 629h5v6h-5zM255 643h5v6h-5zM307 580h5v6h-5zM329 580h5v6h-5zM307 594h5v6h-5zM318 594h5v6h-5zM329 594h5v6h-5zM307 608h5v6h-5zM329 608h5v6h-5zM307 622h5v6h-5zM329 622h5v6h-5zM296 636h5v6h-5zM318 636h5v6h-5zM357 602h5v6h-5zM368 602h5v6h-5zM368 630h5v6h-5zM408 625h5v6h-5zM454 577h5v6h-5zM476 577h5v6h-5zM487 577h5v6h-5zM487 605h5v6h-5zM476 619h5v6h-5zM487 633h5v6h-5zM454 647h5v6h-5zM465 647h5v6h-5zM517 595h5v6h-5zM528 595h5v6h-5zM539 595h5v6h-5zM550 595h5v6h-5zM550 609h5v6h-5zM517 623h5v6h-5zM528 623h5v6h-5zM550 623h5v6h-5zM571 602h5v6h-5zM582 602h5v6h-5zM571 616h5v6h-5zM582 616h5v6h-5zM571 630h5v6h-5zM582 630h5v6h-5zM582 644h5v6h-5zM614 638h5v6h-5zM665 619h5v6h-5zM676 619h5v6h-5zM665 633h5v6h-5zM676 633h5v6h-5zM654 647h5v6h-5zM676 647h5v6h-5zM708 635h5v6h-5zM770 616h5v6h-5zM748 630h5v6h-5zM770 630h5v6h-5zM770 644h5v6h-5zM801 613h5v6h-5zM823 613h5v6h-5zM812 627h5v6h-5zM801 641h5v6h-5zM869 644h5v6h-5zM880 644h5v6h-5z" fill="#ffd27a"/>
+<path d="M0 660Q500 642 930 670Q1010 686 860 720Q700 770 620 900H0Z" fill="#2a1d50"/>
+<g fill="#1c1230"><path d="M1486 900 Q1481 642 1448 430 L1460 430 Q1502 642 1516 900Z"/><path d="M1454 430 1440 433 1425 447 1426 439 1406 456 1413 446 1389 466 1400 453 1373 474 1386 460 1359 483 1373 468 1345 491 1361 476 1333 499 1348 485 1323 506 1336 495 1314 513 1324 504 1305 520 1312 514 1298 527 1300 525 1292 534 1288 539 1296 539 1300 530 1305 535 1312 519 1315 531 1324 509 1325 527 1336 500 1336 522 1348 490 1348 515 1361 481 1360 508 1373 473 1373 500 1386 465 1387 490 1400 458 1402 480 1413 451 1417 468 1426 444 1433 456 1440 438Z"/><path d="M1454 430 1439 426 1423 440 1424 425 1404 442 1409 426 1385 446 1394 428 1368 450 1379 431 1352 454 1365 435 1337 458 1351 440 1324 463 1337 447 1312 468 1324 454 1301 473 1310 463 1292 479 1297 473 1284 485 1284 484 1276 493 1271 499 1280 498 1284 489 1291 494 1297 478 1302 490 1310 468 1313 487 1324 459 1325 483 1337 452 1338 479 1351 445 1352 475 1365 440 1367 470 1379 436 1382 465 1394 433 1398 460 1409 431 1414 454 1424 430 1431 449 1439 431Z"/><path d="M1454 430 1442 419 1426 433 1429 412 1409 430 1417 407 1394 427 1405 404 1379 426 1394 402 1366 425 1382 402 1354 425 1371 404 1343 426 1359 407 1334 428 1348 412 1326 431 1337 419 1319 435 1327 427 1313 440 1316 437 1308 446 1306 451 1312 451 1316 442 1320 448 1327 432 1329 446 1337 424 1338 444 1348 417 1348 444 1359 412 1358 443 1371 409 1369 442 1382 407 1381 442 1394 407 1393 442 1405 409 1406 441 1417 412 1420 442 1429 417 1434 442 1442 424Z"/><path d="M1454 430 1441 413 1425 427 1427 401 1407 419 1414 392 1391 412 1401 385 1375 407 1389 380 1361 403 1376 378 1348 401 1364 378 1337 401 1352 381 1327 402 1340 386 1318 405 1328 393 1310 409 1317 403 1303 415 1306 415 1297 424 1294 432 1302 429 1306 420 1311 424 1317 408 1320 420 1328 398 1330 418 1340 391 1340 417 1352 386 1351 417 1364 383 1363 418 1376 383 1376 420 1389 385 1389 422 1401 390 1403 426 1414 397 1418 430 1427 406 1433 436 1441 418Z"/><path d="M1454 430 1446 410 1431 424 1439 395 1419 412 1432 383 1408 403 1424 373 1398 395 1417 366 1389 389 1410 361 1382 385 1403 359 1376 382 1396 360 1371 381 1389 363 1367 382 1383 369 1365 384 1376 377 1363 389 1370 387 1362 396 1364 403 1366 401 1370 392 1370 397 1376 382 1374 395 1383 374 1379 395 1389 368 1384 396 1396 365 1390 398 1403 364 1397 401 1410 366 1404 406 1417 371 1412 411 1424 378 1421 417 1432 388 1430 424 1439 400 1439 433 1446 415Z"/><path d="M1454 430 1453 406 1437 420 1452 387 1432 404 1451 372 1427 392 1450 359 1424 381 1449 350 1421 373 1448 343 1420 366 1447 340 1420 362 1446 339 1421 360 1445 342 1423 361 1444 347 1426 363 1443 356 1430 368 1442 367 1434 376 1442 384 1451 376 1442 372 1457 368 1443 361 1463 363 1444 352 1467 361 1445 347 1471 360 1446 344 1474 362 1447 345 1476 366 1448 348 1477 373 1449 355 1476 381 1450 364 1474 392 1451 377 1472 404 1452 392 1468 420 1453 411Z"/><path d="M1454 430 1458 406 1473 420 1461 388 1481 405 1465 373 1488 393 1468 361 1494 383 1472 352 1499 375 1475 346 1503 369 1478 342 1505 365 1481 342 1507 363 1485 345 1507 363 1488 350 1506 366 1491 359 1505 371 1494 370 1502 379 1497 387 1486 379 1494 375 1477 371 1491 364 1469 366 1488 355 1462 363 1485 350 1456 363 1481 347 1451 365 1478 347 1447 369 1475 351 1444 375 1472 357 1442 383 1468 366 1441 393 1465 378 1441 405 1461 393 1442 420 1458 411Z"/><path d="M1454 430 1461 410 1477 424 1468 396 1488 413 1475 383 1499 403 1482 374 1508 395 1489 367 1517 389 1496 362 1524 385 1502 360 1529 382 1509 360 1534 381 1515 363 1537 382 1521 369 1540 385 1527 377 1541 389 1534 387 1542 396 1539 403 1537 401 1534 392 1534 397 1527 382 1530 396 1521 374 1525 395 1515 368 1520 397 1509 365 1515 399 1502 365 1509 402 1496 367 1502 406 1489 372 1494 411 1482 379 1486 417 1475 388 1478 425 1468 401 1468 433 1461 415Z"/><path d="M1454 430 1467 412 1482 426 1479 399 1499 416 1492 388 1515 408 1504 380 1530 402 1516 375 1544 398 1528 372 1556 395 1540 371 1567 394 1551 374 1577 395 1563 378 1585 397 1574 386 1592 402 1585 395 1598 408 1596 408 1604 416 1606 425 1599 421 1596 413 1591 416 1585 400 1582 413 1574 391 1573 411 1563 383 1563 410 1551 379 1553 410 1540 376 1541 412 1528 377 1529 414 1516 380 1516 418 1504 385 1503 422 1492 393 1489 428 1479 404 1474 435 1467 417Z"/><path d="M1454 430 1469 418 1484 432 1484 411 1504 428 1498 405 1522 425 1512 402 1539 424 1527 400 1554 423 1540 400 1568 424 1554 403 1581 425 1568 407 1593 428 1581 413 1603 432 1594 421 1612 437 1607 431 1620 443 1619 442 1628 451 1632 458 1623 456 1619 447 1613 451 1607 436 1602 448 1594 426 1591 445 1581 418 1579 443 1568 412 1567 442 1554 408 1554 440 1540 405 1539 440 1527 405 1525 439 1512 407 1509 439 1498 410 1493 440 1484 416 1476 441 1469 423Z"/><path d="M1454 430 1467 426 1483 440 1481 426 1500 443 1494 427 1517 446 1506 428 1532 450 1519 431 1547 454 1531 435 1559 458 1544 439 1571 462 1556 445 1581 466 1567 452 1590 471 1579 459 1597 475 1591 468 1604 480 1602 478 1610 486 1613 491 1606 491 1602 483 1597 489 1591 473 1588 486 1579 464 1578 484 1567 457 1567 481 1556 450 1556 478 1544 444 1544 475 1531 440 1532 470 1519 436 1519 466 1506 433 1504 461 1494 432 1490 455 1481 431 1475 449 1467 431Z"/><path d="M1454 430 1468 433 1484 447 1482 439 1502 456 1496 446 1519 466 1509 453 1535 475 1522 460 1550 483 1535 468 1564 492 1548 477 1576 499 1561 486 1586 507 1574 495 1596 514 1586 505 1604 521 1598 515 1612 528 1610 526 1618 535 1622 540 1614 540 1610 531 1604 536 1598 520 1594 532 1586 510 1584 527 1574 500 1573 522 1561 491 1561 516 1548 482 1549 508 1535 473 1535 500 1522 465 1521 490 1509 458 1507 480 1496 451 1491 468 1482 444 1475 456 1468 438Z"/><path d="M1383 900 Q1391 735 1418 600 L1426 600 Q1406 735 1403 900Z"/><path d="M1422 600 1412 603 1401 612 1401 607 1388 619 1391 612 1375 626 1381 617 1363 632 1371 623 1353 638 1362 629 1343 645 1352 635 1334 650 1343 642 1326 656 1334 649 1318 662 1324 656 1312 667 1316 664 1306 672 1307 672 1301 677 1298 682 1304 681 1307 675 1311 678 1316 667 1319 674 1324 659 1327 671 1334 652 1335 666 1343 645 1344 662 1352 639 1353 656 1362 632 1363 650 1371 626 1373 643 1381 621 1384 635 1391 615 1395 627 1401 611 1407 618 1412 606Z"/><path d="M1422 600 1411 598 1401 607 1401 598 1387 610 1390 599 1374 613 1380 601 1362 616 1370 603 1351 619 1360 607 1341 622 1351 611 1332 626 1341 615 1324 630 1331 621 1316 634 1322 627 1310 638 1313 634 1304 643 1304 642 1298 648 1295 652 1301 651 1304 645 1309 648 1313 638 1316 646 1322 631 1324 643 1331 624 1333 640 1341 619 1342 637 1351 614 1351 634 1360 610 1361 630 1370 607 1372 626 1380 604 1383 622 1390 603 1395 618 1401 602 1406 614 1411 601Z"/><path d="M1422 600 1413 594 1402 603 1404 590 1390 602 1395 588 1379 601 1386 586 1368 601 1377 586 1358 601 1369 586 1350 602 1360 588 1342 604 1352 591 1335 605 1344 595 1329 608 1336 600 1323 611 1328 606 1318 614 1320 613 1314 619 1312 623 1317 622 1320 616 1323 620 1328 609 1330 618 1336 603 1337 617 1344 598 1344 616 1352 594 1352 615 1360 592 1360 614 1369 590 1368 613 1377 589 1378 612 1386 590 1387 611 1395 591 1397 610 1404 594 1408 609 1413 597Z"/><path d="M1422 600 1415 588 1405 597 1409 579 1395 591 1403 572 1387 586 1396 567 1378 582 1390 563 1371 578 1384 560 1365 576 1378 560 1359 575 1372 561 1355 575 1366 563 1351 576 1360 567 1348 578 1355 573 1346 581 1349 580 1344 586 1344 590 1347 589 1349 583 1351 587 1355 576 1355 585 1360 570 1359 585 1366 566 1364 585 1372 564 1369 586 1378 563 1375 588 1384 564 1381 590 1390 566 1388 592 1396 570 1395 595 1403 576 1403 599 1409 583 1411 604 1415 591Z"/><path d="M1422 600 1417 585 1407 595 1413 574 1399 586 1408 565 1392 578 1403 557 1385 572 1399 552 1380 567 1394 548 1375 564 1390 547 1371 562 1386 547 1368 561 1381 549 1366 562 1377 553 1365 564 1373 559 1364 567 1369 566 1363 572 1365 578 1366 576 1369 570 1369 573 1373 562 1371 571 1377 556 1374 571 1381 552 1378 571 1386 550 1381 573 1390 550 1385 575 1394 552 1390 579 1399 555 1395 583 1403 561 1400 588 1408 568 1406 594 1413 577 1412 601 1417 589Z"/><path d="M1422 600 1420 584 1410 593 1418 571 1405 583 1416 561 1400 574 1415 552 1397 567 1413 546 1394 561 1411 542 1392 557 1410 539 1391 555 1408 539 1391 553 1406 541 1391 554 1405 544 1392 555 1403 550 1394 559 1401 558 1396 564 1400 570 1407 564 1401 562 1412 559 1403 554 1417 555 1405 548 1421 554 1406 544 1425 553 1408 542 1428 555 1410 543 1430 557 1411 545 1432 561 1413 549 1433 567 1415 556 1433 574 1416 564 1432 583 1418 575 1431 593 1420 587Z"/><path d="M1422 600 1423 582 1434 592 1424 569 1438 580 1426 557 1442 571 1427 548 1445 563 1428 541 1447 556 1429 536 1448 552 1430 534 1449 549 1431 533 1448 548 1432 535 1447 548 1433 539 1446 550 1434 545 1444 554 1435 554 1441 560 1436 566 1430 560 1435 557 1425 554 1434 549 1421 550 1433 543 1417 548 1432 538 1414 548 1431 537 1412 549 1430 537 1410 552 1429 540 1409 556 1428 544 1409 563 1427 551 1410 571 1426 561 1411 580 1424 572 1413 592 1423 586Z"/><path d="M1422 600 1426 586 1437 595 1430 575 1444 586 1434 566 1450 579 1438 559 1456 573 1442 553 1460 569 1445 550 1464 565 1449 548 1468 563 1453 548 1470 562 1456 550 1471 563 1460 553 1472 564 1463 559 1472 567 1467 566 1472 572 1470 577 1461 572 1467 570 1454 567 1463 562 1447 564 1460 557 1441 563 1456 553 1435 562 1453 551 1430 563 1449 551 1426 565 1445 553 1423 569 1442 557 1420 573 1438 562 1418 579 1434 569 1416 586 1430 578 1416 595 1426 589Z"/><path d="M1422 600 1429 588 1439 597 1435 579 1449 591 1442 572 1458 585 1448 566 1466 581 1455 562 1473 578 1461 560 1480 576 1467 559 1485 575 1473 560 1490 575 1479 563 1494 576 1485 567 1497 578 1490 572 1500 581 1496 580 1502 586 1502 590 1499 589 1496 583 1495 587 1490 576 1491 585 1485 570 1486 585 1479 566 1481 585 1473 564 1476 586 1467 563 1470 587 1461 563 1463 589 1455 566 1457 592 1448 570 1449 595 1442 575 1442 599 1435 583 1434 604 1429 591Z"/><path d="M1422 600 1432 591 1443 601 1443 586 1456 598 1453 582 1469 595 1463 579 1481 594 1473 578 1492 593 1482 578 1501 593 1492 579 1510 594 1501 582 1519 596 1511 586 1526 599 1520 592 1532 602 1529 599 1538 607 1537 607 1543 613 1546 618 1540 616 1537 610 1533 613 1529 602 1526 610 1520 595 1518 608 1511 589 1509 607 1501 585 1501 606 1492 582 1491 605 1482 581 1481 605 1473 581 1471 604 1463 582 1460 605 1453 585 1449 606 1443 589 1437 607 1432 595Z"/><path d="M1422 600 1431 597 1442 606 1440 596 1454 607 1449 596 1465 609 1458 596 1476 611 1467 598 1486 613 1475 600 1494 616 1484 603 1502 618 1492 606 1509 621 1500 611 1515 624 1508 616 1521 627 1516 622 1525 630 1524 629 1530 634 1532 638 1527 638 1524 632 1520 636 1516 625 1514 634 1508 619 1507 633 1500 614 1500 631 1492 610 1492 629 1484 606 1484 627 1475 603 1476 625 1467 601 1466 622 1458 600 1457 619 1449 599 1447 616 1440 599 1436 612 1431 600Z"/><path d="M1422 600 1433 601 1443 610 1444 604 1457 616 1454 608 1470 621 1465 612 1483 627 1475 617 1494 632 1485 622 1504 638 1495 628 1514 643 1505 634 1522 648 1515 641 1530 653 1524 648 1537 659 1533 655 1543 664 1543 663 1548 669 1552 674 1545 673 1543 667 1538 669 1533 659 1530 666 1524 651 1522 662 1515 644 1513 659 1505 637 1504 654 1495 631 1494 649 1485 626 1484 644 1475 620 1473 638 1465 616 1462 631 1454 611 1450 624 1444 608 1438 617 1433 604Z"/><path d="M50 900 Q59 718 89 570 L99 570 Q75 718 72 900Z"/><path d="M94 570 83 571 71 582 71 575 56 588 60 579 42 594 49 584 29 601 38 589 17 607 28 595 6 613 17 601 -3 618 7 608 -12 624 -3 615 -20 629 -13 622 -27 635 -23 630 -33 640 -32 639 -39 646 -42 650 -35 649 -32 643 -28 646 -23 634 -20 643 -13 626 -11 639 -3 619 -2 635 7 612 8 631 17 605 18 625 28 599 29 619 38 593 40 613 49 588 52 605 60 583 64 597 71 579 77 589 83 575Z"/><path d="M94 570 81 565 70 576 69 564 54 577 57 563 39 578 45 563 25 580 33 565 12 582 21 567 -0 585 10 571 -11 588 -2 576 -21 592 -13 582 -30 596 -24 589 -38 601 -35 597 -45 606 -45 606 -52 613 -56 618 -48 616 -45 610 -40 613 -35 601 -30 609 -24 593 -21 606 -13 586 -11 604 -2 580 -0 601 10 575 11 598 21 571 23 595 33 569 35 592 45 567 48 589 57 567 62 586 69 567 76 583 81 569Z"/><path d="M94 570 82 560 71 570 71 553 56 566 60 548 42 563 49 545 29 561 38 543 17 560 27 543 6 560 16 544 -4 561 6 547 -13 563 -4 552 -21 566 -14 558 -28 570 -24 566 -35 575 -34 575 -40 581 -44 588 -37 585 -34 579 -29 581 -24 569 -21 578 -14 562 -12 576 -4 555 -3 575 6 551 7 574 16 548 17 573 27 547 28 573 38 547 39 573 49 549 51 574 60 552 64 575 71 557 77 577 82 564Z"/><path d="M94 570 85 558 73 569 76 550 60 563 66 543 49 558 58 538 38 555 49 535 28 552 40 533 19 551 32 534 11 551 23 535 4 551 15 539 -2 553 7 544 -7 556 -1 551 -12 560 -9 559 -15 566 -17 571 -12 570 -9 563 -6 566 -1 555 0 564 7 548 7 563 15 543 14 563 23 539 22 563 32 537 30 564 40 537 39 565 49 539 48 567 58 542 58 569 66 547 68 572 76 554 79 576 85 562Z"/><path d="M94 570 89 552 77 563 84 539 69 552 79 528 62 543 75 519 55 535 70 512 49 529 66 508 44 525 61 505 40 522 57 505 37 521 52 508 35 522 48 512 34 524 44 519 33 529 39 528 33 535 35 541 46 535 39 532 54 529 44 523 62 524 48 516 69 522 52 512 76 521 57 509 82 522 61 509 87 525 66 511 91 529 70 516 95 535 75 522 97 543 79 531 99 552 84 543 101 563 89 556Z"/><path d="M94 570 93 553 81 564 92 540 77 553 91 530 73 545 90 521 70 537 89 514 68 532 89 510 67 527 88 507 67 524 87 507 68 523 86 509 69 523 85 513 71 525 84 519 74 528 84 526 77 533 83 538 90 533 84 530 95 528 84 522 99 525 85 516 103 523 86 513 106 523 87 511 108 524 88 511 110 527 89 514 111 532 89 518 110 537 90 525 109 545 91 533 107 553 92 544 105 564 93 557Z"/><path d="M94 570 96 553 108 563 98 540 113 553 99 529 117 544 101 520 121 536 103 513 124 530 104 508 126 526 106 506 127 523 108 506 127 522 109 507 126 522 111 511 125 524 112 518 123 527 114 526 120 532 115 538 107 532 114 530 102 527 112 521 97 524 111 515 92 522 109 511 88 522 108 509 85 523 106 510 83 526 104 512 82 530 103 517 81 536 101 523 81 544 99 532 82 553 98 543 84 563 96 557Z"/><path d="M94 570 100 553 112 564 106 541 121 554 111 530 129 545 117 522 137 539 123 516 144 533 128 512 149 529 133 510 154 527 139 510 158 526 144 513 161 527 149 517 163 530 154 524 164 534 159 533 165 540 164 546 162 543 159 537 159 540 154 528 156 538 149 521 152 537 144 517 148 538 139 514 143 540 133 514 138 542 128 516 132 546 123 520 126 550 117 526 120 556 111 534 113 563 106 545 105 571 100 557Z"/><path d="M94 570 101 557 113 567 109 547 124 560 116 539 134 554 123 533 143 549 130 528 151 546 137 526 158 543 143 525 164 542 150 526 169 542 157 529 174 543 163 533 177 545 169 540 180 549 176 548 182 554 182 559 179 558 176 551 174 555 169 543 170 554 163 537 165 553 157 533 159 554 150 530 153 555 143 529 147 556 137 530 140 558 130 532 132 561 123 537 124 565 116 543 116 569 109 551 107 574 101 560Z"/><path d="M94 570 106 560 117 570 117 553 132 566 128 548 146 563 139 545 159 562 150 543 171 561 161 543 182 561 172 545 192 562 182 547 201 564 192 552 209 566 202 558 216 570 212 566 223 575 222 575 228 582 232 588 225 586 222 579 217 582 212 570 209 579 202 562 200 577 192 556 191 575 182 551 181 574 172 548 171 573 161 547 160 573 150 547 149 574 139 549 137 574 128 552 124 576 117 557 111 578 106 564Z"/><path d="M94 570 104 567 116 578 115 567 130 580 125 568 143 583 135 570 155 586 145 572 166 589 154 575 176 592 164 579 185 596 173 583 192 599 182 588 199 603 191 594 205 607 200 601 211 611 209 609 216 615 218 619 212 619 209 613 205 617 200 605 198 615 191 598 190 613 182 592 182 611 173 587 173 608 164 582 164 605 154 579 154 602 145 576 144 598 135 573 133 594 125 572 122 589 115 571 110 585 104 571Z"/><path d="M94 570 104 572 115 583 113 576 128 589 122 581 140 596 131 586 151 602 140 591 161 608 149 596 170 614 158 602 178 619 166 608 186 624 175 615 192 629 183 621 197 633 191 628 201 638 199 635 205 642 207 645 202 646 199 639 196 644 191 632 189 642 183 625 183 639 175 618 175 636 166 612 167 632 158 606 159 627 149 600 150 621 140 595 140 614 131 590 130 607 122 585 120 598 113 580 109 590 104 576Z"/></g></g></svg>
+<div class="wrap top">
+<nav aria-label="Secciones"><a href="#camino" data-en="Path">Camino</a><a href="#herramientas" data-en="Tools">Herramientas</a><a href="#repos">Repos</a></nav>
+<button class="pill" id="lang" lang="en">English</button>
+</div>
+<div class="wrap title">
+<h1>TIGEN</h1>
+<p data-en="Technical support in Santiago, Chile. I look for the cause, not the restart button.">Soporte técnico en Santiago de Chile. Busco la causa, no el botón de reiniciar.</p>
+</div>
+<div class="wrap tabs" role="tablist" aria-label="Elige un mundo">
+<button role="tab" id="t-juegos" aria-controls="juegos" aria-selected="true"><b data-en="Games">Juegos</b><span data-en="Why 30 FPS can feel bad">Por qué 30 FPS pueden sentirse mal</span></button>
+<button role="tab" id="t-codigo" aria-controls="codigo" aria-selected="false" tabindex="-1"><b data-en="Code">Código</b><span data-en="Where first-time stutter comes from">De dónde sale el tirón de la primera vez</span></button>
+<button role="tab" id="t-virtual" aria-controls="virtual" aria-selected="false" tabindex="-1"><b data-en="Virtualization">Virtualización</b><span data-en="Turn off a server and watch">Apaga un servidor y mira qué pasa</span></button>
+<button role="tab" id="t-arte" aria-controls="arte" aria-selected="false" tabindex="-1"><b data-en="Art">Arte</b><span data-en="Move the sun, change the palette">Mueve el sol, cambia la paleta</span></button>
+</div>
+</header>
+
+<style>
+.stage{padding:16px 0 88px}
+.world{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;padding:32px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.world[hidden]{display:none}.world h2{font-size:clamp(28px,3vw,38px)}
+.say{display:grid;gap:16px;align-content:start}.toy{display:grid;gap:16px;align-content:center}
+.key{padding:14px 16px;border-radius:12px;background:var(--night-bg)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:46px;padding:0 20px;border:0;border-radius:24px;font-weight:600;color:var(--ink);background:var(--paper)}.btn:hover{background:#fff}
+.btn.alt{color:var(--text);background:none;box-shadow:inset 0 0 0 1.5px var(--muted)}
+label{display:grid;gap:2px}input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--pink)}
+.track{position:relative;height:52px;border-radius:12px;background:var(--night-bg);overflow:hidden}
+.track i{position:absolute;left:0;top:10px;width:32px;height:32px;border-radius:9px;background:var(--mint)}
+.bars{display:flex;align-items:flex-end;gap:3px;height:64px}.bars i{flex:1;min-height:3px;border-radius:3px 3px 0 0;background:var(--mint)}.bars .bad{background:var(--warn)}
+.lane{display:grid;gap:6px}.lane p{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mats{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.mats button{aspect-ratio:1;padding:0;border:2px solid var(--muted);border-radius:12px;background:var(--night-bg)}
+.mats button svg{display:block;width:56%;margin:auto;fill:none;stroke:var(--muted);stroke-width:2.5}
+.mats .ok{border-color:var(--mint);background:#1d4a50}.mats .ok svg{stroke:var(--mint)}.mats .hot{border-color:var(--warn);background:#6b5230}
+.hosts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.host{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:240px;padding:14px;border:1.5px solid var(--muted);border-radius:14px;background:var(--night-bg)}
+.host.off{border-style:dashed;border-color:var(--warn)}.host.off b{color:var(--warn)}
+.vms{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.vm{display:grid;place-items:center;height:40px;border-radius:8px;font-size:14px;font-weight:600;color:var(--ink);background:var(--mint)}.vm.boot{background:var(--warn)}
+.host .btn{padding:0 8px;font-size:15px}
+.wait{min-height:40px}.wait .vm{display:inline-grid;width:58px;margin-right:6px;background:var(--warn)}
+.frame{display:block;width:100%;aspect-ratio:16/9;border-radius:14px}
+.sw{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sw li{font-size:14px}.sw i{display:block;height:54px;margin-bottom:4px;border-radius:10px}
+@media(max-width:860px){.world{grid-template-columns:1fr;padding:22px 16px;gap:24px}}
+@media(max-width:520px){.hosts{gap:6px}.host{padding:8px}.vms{grid-template-columns:1fr}.host .btn{font-size:14px}.sw li{font-size:13px}}
+</style>
+<main>
+<section class="wrap stage" aria-label="Mundos">
+
+<article class="world" id="juegos" role="tabpanel" aria-labelledby="t-juegos">
+<div class="say"><h2 data-en="The same average can feel terrible">El mismo promedio puede sentirse pésimo</h2>
+<p data-en="Both squares run at 30 FPS on average. The top one gets a new frame every 33.3 ms. The bottom one hurries through five frames and then freezes on the sixth.">Los dos cuadrados van a 30 FPS de promedio. El de arriba recibe un cuadro nuevo cada 33,3 ms. El de abajo apura cinco cuadros y se queda pegado en el sexto.</p>
+<p class="key" data-en="That is why I look at frame time before the FPS counter: the average hides the stutter.">Por eso miro el frame-time antes que el contador de FPS: el promedio esconde el tirón.</p></div>
+<div class="toy">
+<div class="lane"><p><b data-en="Steady">Estable</b><span class="muted" data-en="30 FPS average">30 FPS promedio</span></p><div class="track"><i id="a"></i></div><div class="bars" id="ba"></div></div>
+<div class="lane"><p><b data-en="Uneven">Irregular</b><span class="muted" id="bt"></span></p><div class="track"><i id="b"></i></div><div class="bars" id="bb"></div></div>
+<label for="spike"><span data-en="Size of the stutter">Tamaño del tirón</span><input type="range" id="spike" min="34" max="170" value="120"></label>
+<div class="row"><button class="btn" id="play"></button></div>
+</div></article>
+
+<article class="world" id="codigo" role="tabpanel" aria-labelledby="t-codigo" hidden>
+<div class="say"><h2 data-en="The first time always costs more">La primera vez siempre cuesta más</h2>
+<p data-en="Each tile is a material in a game. Before drawing it, the graphics card needs its shader compiled. If that happens mid-game, you feel it. Touch one twice.">Cada ficha es un material de un juego. Antes de dibujarlo, la tarjeta gráfica necesita su shader compilado. Si eso pasa en plena partida, se nota. Toca una dos veces.</p>
+<p class="key" data-en="Two ways out: compile before playing, or keep the result in a cache. I enjoy both.">Hay dos salidas: compilar antes de jugar, o guardar el resultado en una caché. A mí me entretienen las dos.</p></div>
+<div class="toy"><div class="mats" id="mats"></div><div class="bars" id="bc" aria-hidden="true"></div><p id="cs" aria-live="polite"></p>
+<div class="row"><button class="btn" id="pre" data-en="Compile before playing">Compilar antes de jugar</button><button class="btn alt" id="clr" data-en="Clear the cache">Borrar la caché</button></div>
+<p class="muted" data-en="Example times.">Tiempos de ejemplo.</p></div></article>
+
+<article class="world" id="virtual" role="tabpanel" aria-labelledby="t-virtual" hidden>
+<div class="say"><h2 data-en="A server dies. The work goes on">Se cae un servidor. El trabajo sigue</h2>
+<p data-en="Three physical hosts share six virtual machines. Turn one off: high availability restarts its machines on the others. It is a restart, not magic, so there is a short outage.">Tres hosts físicos se reparten seis máquinas virtuales. Apaga uno: la alta disponibilidad reinicia sus máquinas en los otros. Es un reinicio, no magia, así que hay un corte breve.</p>
+<p class="key" data-en="Now turn off a second one. Each host fits four machines, so two are left waiting. That is why spare capacity gets reserved.">Ahora apaga un segundo. En cada host caben cuatro máquinas, así que dos quedan esperando. Por eso se reserva capacidad libre.</p></div>
+<div class="toy"><div class="hosts" id="hosts"></div><div class="wait" id="wait"></div><p id="vs" aria-live="polite"></p></div></article>
+
+<article class="world" id="arte" role="tabpanel" aria-labelledby="t-arte" hidden>
+<div class="say"><h2 data-en="Light decides the palette">La luz decide la paleta</h2>
+<p data-en="It is one drawing with one slider. As the sun goes down the sky loses orange first, the windows take over and the whole scene leans violet.">Es un solo dibujo y un solo control. Al bajar el sol, el cielo pierde primero el naranjo, las ventanas toman el mando y toda la escena se va al violeta.</p>
+<p class="key" data-en="Look at the ridge: it is a frame-time graph. Spikes in the Andes, 16.6 ms at the sea.">Mira la cumbre: es una gráfica de frame-time. Picos en la cordillera, 16,6 ms en el mar.</p></div>
+<div class="toy"><svg class="frame" viewBox="0 0 1600 900" role="img" aria-label="Atardecer entre la cordillera y el mar"><use href="#art"/></svg>
+<label for="hour"><span><span data-en="Time">Hora</span> <b id="ht"></b></span><input type="range" id="hour" min="0" max="100" value="10"></label><ul class="sw" id="sw"></ul></div></article>
+</section>
+
+<style>
+.path{padding:80px 0;color:var(--ink);background:linear-gradient(100deg,#ff9fcf,var(--peach) 60%,#ffc98f)}
+.path ol{display:grid;grid-template-columns:repeat(3,1fr);gap:36px;margin-top:40px}
+.path time{display:block;padding-bottom:10px;margin-bottom:14px;border-bottom:3px solid var(--ink);font:400 50px/1 "Bebas Neue","Arial Narrow",sans-serif}
+.path h3{margin-bottom:8px}.path a{color:var(--ink)}
+.tools{padding:80px 0}.tools .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:36px}
+.tools h3{margin-bottom:10px;color:var(--peach)}.tools li{padding:9px 0;border-top:1px solid var(--line)}
+.repos{padding:0 0 88px}.repos ul{margin-top:28px}.repos li a{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr) 170px;gap:6px 28px;align-items:baseline;padding:20px 0;border-top:1px solid var(--line);text-decoration:none}
+.repos li a:hover b{text-decoration:underline}.repos b{font-size:21px;overflow-wrap:anywhere}
+footer{padding:40px 0;background:#120b22}footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+@media(max-width:860px){.path ol,.tools .grid{grid-template-columns:1fr 1fr}.repos li a{grid-template-columns:1fr}}
+@media(max-width:560px){.path ol,.tools .grid{grid-template-columns:1fr}}
+</style>
+<section class="path" id="camino"><div class="wrap">
+<h2 data-en="From drawing pages to finding failures">De dibujar páginas a encontrar fallas</h2>
+<ol>
+<li><time>2023</time><h3 data-en="Web development">Desarrollo web</h3><p data-en="Bootcamp at Coding Dojo: HTML, CSS, Java and Spring Boot. I finished with a full app, login and database included.">Bootcamp en Coding Dojo: HTML, CSS, Java y Spring Boot. Terminé con una app completa, con sesión y base de datos.</p></li>
+<li><time>2024</time><h3 data-en="Support and virtualization">Soporte y virtualización</h3><p data-en="I moved to infrastructure and started writing down the VMware articles that solved cases.">Me pasé a infraestructura y empecé a anotar los artículos de VMware que resolvían casos.</p></li>
+<li><time data-en="Today">Hoy</time><h3 data-en="Complex cases by day, graphics by night">Casos complejos de día, gráficos de noche</h3><p data-en="I triage and solve VMware infrastructure cases. In my own time: Rust, C++ and Direct3D.">Diagnostico y resuelvo casos de infraestructura VMware. En mi tiempo libre: Rust, C++ y Direct3D.</p></li>
+</ol></div></section>
+
+<section class="tools wrap" id="herramientas"><h2 data-en="What I work and play with">Con qué trabajo y con qué juego</h2>
+<div class="grid">
+<div><h3 data-en="Virtualization">Virtualización</h3><ul><li>vSphere, vCenter</li><li>vSAN</li><li>NSX</li><li>vSphere Replication, SRM</li><li>Aria Operations</li><li data-en="Learning: Nutanix">Aprendiendo: Nutanix</li></ul></div>
+<div><h3 data-en="Code">Código</h3><ul><li>Rust, C++</li><li>Direct3D</li><li>Shell, Linux</li><li data-en="Before: Java, Spring Boot">Antes: Java, Spring Boot</li></ul></div>
+<div><h3 data-en="Games">Juegos</h3><ul><li data-en="Frame time with RTSS">Frame-time con RTSS</li><li data-en="Texture streaming">Carga de texturas</li><li data-en="Shader caches">Cachés de shaders</li><li data-en="Ciphers and puzzles">Cifrados y acertijos</li></ul></div>
+<div><h3 data-en="Art and sound">Arte y sonido</h3><ul><li data-en="Dusk palettes">Paletas de atardecer</li><li data-en="Interfaces">Interfaces</li><li data-en="Industrial metal, film scores">Metal industrial, bandas sonoras</li><li data-en="IEMs and DACs">IEM y DAC</li></ul></div>
+</div></section>
+
+<section class="repos wrap" id="repos"><h2>Repos</h2><ul>
+<li><a href="https://github.com/benjamingalaz/VMware-Broadcom-KBs"><b>VMware-Broadcom-KBs</b><span data-en="Which official article to open for each vCenter symptom. In Spanish.">Qué artículo oficial abrir según el síntoma de vCenter.</span><span class="muted">Markdown</span></a></li>
+<li><a href="https://github.com/benjamingalaz/lastbeltexam"><b>lastbeltexam</b><span data-en="Ideas Geniales: share ideas and like them. My final Java exam.">Ideas Geniales: publica ideas y dales "Me Gusta". Mi examen final de Java.</span><span class="muted">Spring Boot, MySQL</span></a></li>
+<li><a href="https://github.com/benjamingalaz/firstbeltexam"><b>firstbeltexam</b><span data-en="A corporate page rebuilt from a given design.">Una página corporativa reproducida desde un diseño dado.</span><span class="muted">HTML, CSS</span></a></li>
+<li><a href="https://github.com/benjamingalaz/Blog_ficticio"><b>Blog_ficticio</b><span data-en="One of my first pages, from October 2023.">Una de mis primeras páginas, de octubre de 2023.</span><span class="muted">HTML</span></a></li>
+</ul></section>
+</main>
+<footer><div class="wrap"><a href="https://github.com/benjamingalaz">github.com/benjamingalaz</a><span class="muted" data-en="Drawn and coded without libraries.">Dibujado y programado sin librerías.</span></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i), root=document.documentElement;
+let en=false; const T=(es,e)=>en?e:es;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bars=(el,v,max,bad)=>{el.innerHTML=v.map(x=>`<i class="${x>bad?'bad':''}" style="height:${Math.min(100,x/max*100)}%"></i>`).join('')};
+
+/* Pestañas */
+const tabs=[...document.querySelectorAll('[role=tab]')];
+const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()};
+tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+4)%4],true)}}});
+
+/* Juegos: ciclos de 6 cuadros en 200 ms, o sea 30 FPS de promedio en ambos */
+let run=!still,clock=0,last=0;
+const cyc=()=>{const s=+$('spike').value;return[...Array(5).fill((200-s)/5),s]};
+const shown=(c,t)=>{let k=Math.floor(t/200)*200,r=t-k;for(const f of c){if(r<f)break;r-=f;k+=f}return k};
+const even=Array(6).fill(200/6);
+const pos=(el,t)=>{const w=el.parentNode.clientWidth-32,p=(t/2400)%2;el.style.transform=`translateX(${(p<1?p:2-p)*w}px)`};
+const games=()=>{const c=cyc(),s=Math.round(c[5]);bars($('ba'),Array(5).fill(even).flat(),180,50);bars($('bb'),Array(5).fill(c).flat(),180,50);
+ $('bt').textContent=T(`30 FPS promedio, un cuadro de ${s} ms`,`30 FPS average, one ${s} ms frame`);$('play').textContent=run?T('Pausar','Pause'):T('Mover','Play')};
+const tick=now=>{if(run&&!$('juegos').hidden){clock+=Math.min(now-last,100);pos($('a'),shown(even,clock));pos($('b'),shown(cyc(),clock))}last=now;requestAnimationFrame(tick)};
+$('spike').oninput=games;$('play').onclick=()=>{run=!run;games()};requestAnimationFrame(tick);
+
+/* Código */
+const icon=['M4 20L12 4l8 16z','M4 4h16v16H4z','M12 3a9 9 0 100 18 9 9 0 000-18z','M2 9q5-6 10 0t10 0M2 17q5-6 10 0t10 0','M12 2l9 10-9 10-9-10z','M4 4l16 16M20 4L4 20'];
+let ok=new Set(),log=[],msg=['Nada compilado todavía.','Nothing compiled yet.'];
+$('mats').innerHTML=[...Array(12)].map((_,i)=>`<button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon[i%6]}"${i>5?' stroke-dasharray="4 3"':''}/></svg></button>`).join('');
+const mats=[...$('mats').children];
+const code=()=>{mats.forEach((m,i)=>{m.className=ok.has(i)?'ok':'';m.setAttribute('aria-label',T('Material ','Material ')+(i+1)+(ok.has(i)?T(', en caché',', cached'):T(', sin compilar',', not compiled')))});bars($('bc'),[...Array(24)].map((_,i)=>log[log.length-24+i]??0),60,20);$('cs').textContent=T(...msg)};
+mats.forEach((m,i)=>m.onclick=()=>{const hit=ok.has(i),ms=hit?6:38+i*7%20;log.push(ms);ok.add(i);
+ msg=hit?['Ya estaba en la caché: 6 ms. Ni se nota.','Already cached: 6 ms. You would not notice.']:[`Primera vez: ${ms} ms compilando. Ahí está el tirón.`,`First time: ${ms} ms compiling. There is the stutter.`];code();if(!hit){m.classList.add('hot');setTimeout(()=>m.classList.remove('hot'),450)}});
+$('pre').onclick=()=>{ok=new Set(mats.keys());log=[];msg=['Todo listo antes de entrar. Ahora toca cualquiera.','All ready before you start. Now touch any of them.'];code()};
+$('clr').onclick=()=>{ok.clear();log=[];msg=['Caché vacía. Vuelve a costar.','Empty cache. It costs again.'];code()};
+
+/* Virtualización */
+let host=[[1,2],[3,4],[5,6]],on=[true,true,true],wait=[],boot=new Set();
+const place=()=>{for(const v of [...wait]){const f=[0,1,2].filter(h=>on[h]&&host[h].length<4).sort((x,y)=>host[x].length-host[y].length)[0];if(f===undefined)break;host[f].push(v);wait.splice(wait.indexOf(v),1);boot.add(v)}};
+const virt=()=>{const vm=v=>`<span class="vm${boot.has(v)?' boot':''}">VM ${v}</span>`;
+ $('hosts').innerHTML=host.map((l,h)=>`<div class="host${on[h]?'':' off'}"><b>Host ${h+1}${on[h]?'':T(' apagado',' off')}</b><div class="vms">${l.map(vm).join('')}</div><button class="btn${on[h]?' alt':''}" data-h="${h}">${on[h]?T('Apagar','Turn off'):T('Encender','Turn on')}</button></div>`).join('');
+ $('wait').innerHTML=wait.map(vm).join('');
+ $('vs').textContent=wait.length?T(`${wait.length} máquinas sin lugar donde arrancar.`,`${wait.length} machines with nowhere to start.`):boot.size?T('Reiniciando en otro host…','Restarting on another host…'):T('Las seis máquinas están funcionando.','All six machines are running.')};
+let bootT;
+$('hosts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=+b.dataset.h;on[h]=!on[h];if(!on[h]){wait.push(...host[h]);host[h].forEach(v=>boot.delete(v));host[h]=[]}place();virt();$('hosts').querySelector(`[data-h="${h}"]`).focus();clearTimeout(bootT);bootT=setTimeout(()=>{boot.clear();virt2()},1500)};
+const virt2=()=>{const f=document.activeElement?.dataset?.h;virt();if(f)$('hosts').querySelector(`[data-h="${f}"]`).focus()};
+
+/* Arte */
+const mix=(a,b,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(a.substr(i,2),16)*(1-t)+parseInt(b.substr(i,2),16)*t).toString(16).padStart(2,'0')).join('');
+const art=()=>{const n=$('hour').value/100,m=1170+Math.round(n*90);root.style.setProperty('--n',n);$('ht').textContent=`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+ $('sw').innerHTML=[['#5b7fb8','#140d2b','Cielo','Sky'],['#ee8098','#4d2a60','Nubes','Haze'],['#ffc07f','#7a3f73','Horizonte','Horizon'],['#8e70b0','#3a2c62','Montaña','Ridge'],['#6b5480','#ffd27a','Ventanas','Windows']].map(([a,b,s,e])=>`<li><i style="background:${mix(a,b,n)}"></i>${T(s,e)}</li>`).join('')};
+$('hour').oninput=art;
+
+/* Idioma */
+const tr=[...document.querySelectorAll('[data-en]')];tr.forEach(e=>e.dataset.es=e.textContent);
+const all=()=>{root.lang=T('es','en');tr.forEach(e=>e.textContent=T(e.dataset.es,e.dataset.en));$('lang').textContent=T('English','Español');$('lang').lang=T('en','es');games();code();virt();art()};
+$('lang').onclick=()=>{en=!en;try{localStorage.setItem('lang',en?'en':'es')}catch{}all()};
+try{en=localStorage.getItem('lang')==='en'}catch{}
+all();
+}
+</script>
+</body>
+</html>
