@@ -1,16 +1,16 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tigen</title>
-<meta name="claude:search" content="Página personal y CV interactivo de Tigen, en español e inglés. Cuatro juguetes explican el frame-time, la caché de shaders, la alta disponibilidad y el color de un atardecer. Ilustración de un observatorio en los Andes, en petróleo, jade y cobre.">
-<meta name="description" content="Juegos, código, virtualización y arte, explicados con cuatro cosas que puedes tocar.">
+<title>Tigen: games, code, virtualization and art</title>
+<meta name="claude:search" content="Personal page and interactive resume of Tigen, in English with a Spanish switch. Four toys explain frame time, shader caches, high availability and color. Illustrated with an observatory in the Andes, in deep teal, jade and copper.">
+<meta name="description" content="Games, code, virtualization and art, explained with four things you can touch.">
 <meta property="og:title" content="Tigen"><meta property="og:image" content="https://benjamingalaz.github.io/benjamingalaz/img/vista.jpg">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face{font-family:Josefin;src:url(fonts/josefin-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 700;font-display:swap}
 @font-face{font-family:Hanken;src:url(fonts/hanken-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
-/* Cobre: lo elegido. Jade: lo listo. Mostaza: lo que pide atención. */
+/* Copper: what is chosen. Jade: what is ready. Mustard: what needs attention. */
 :root{color-scheme:dark;--text:#f8f1df;--muted:#b9cfca;--copper:#dd8a56;--jade:#7fcdb8;--warn:#e8bd5c;--ink:#0c2730;--paper:#f6eeda;--deep:#12323d;--panel:#1a4450;--line:rgba(246,238,218,.2);--head:Josefin,"Century Gothic",sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--deep);color:var(--text);font:17px/1.55 Hanken,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
@@ -50,18 +50,18 @@ button,input{font:inherit;color:inherit}button{cursor:pointer}
 <header class="hero">
 <svg viewBox="0 0 2576 1449" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><radialGradient id="r"><stop stop-color="#ffb070" stop-opacity=".75"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient></defs><image href="img/portada.webp" width="2576" height="1449"/><circle class="st" style="animation-delay:-0.00s" cx="2200" cy="128" r="12.6"/><circle class="st" style="animation-delay:-0.73s" cx="2323" cy="121" r="7.2"/><circle class="st" style="animation-delay:-1.46s" cx="2278" cy="248" r="6.3"/><circle class="st" style="animation-delay:-2.19s" cx="2279" cy="308" r="8.1"/><circle class="st" style="animation-delay:-2.92s" cx="2116" cy="130" r="5.4"/><circle class="st" style="animation-delay:-3.65s" cx="1989" cy="56" r="5.4"/><circle class="st" style="animation-delay:-4.38s" cx="1874" cy="167" r="5.4"/><circle class="st" style="animation-delay:-5.11s" cx="2481" cy="171" r="5.4"/><circle class="st" style="animation-delay:-5.84s" cx="2414" cy="147" r="5.4"/><circle class="st" style="animation-delay:-6.57s" cx="2452" cy="335" r="5.4"/><ellipse class="glow" cx="1855" cy="650" rx="150" ry="170" fill="url(#r)"/></svg>
 <div class="wrap top">
-<nav aria-label="Secciones"><a href="#camino" data-en="Path">Camino</a><a href="#herramientas" data-en="Tools">Herramientas</a><a href="#repos">Repos</a></nav>
-<button class="pill" id="lang" lang="en">English</button>
+<nav aria-label="Sections"><a href="#camino" data-es="Camino">Path</a><a href="#herramientas" data-es="Herramientas">Tools</a><a href="#repos">Repos</a></nav>
+<button class="pill" id="lang" lang="es">Español</button>
 </div>
 <div class="wrap title">
 <h1>TIGEN</h1>
-<p data-en="Technical support in Santiago, Chile. I look for the cause, not the restart button.">Soporte técnico en Santiago de Chile. Busco la causa, no el botón de reiniciar.</p>
+<p data-es="Soporte técnico en Santiago de Chile. Busco la causa, no el botón de reiniciar.">Technical support in Santiago, Chile. I look for the cause, not the restart button.</p>
 </div>
-<div class="wrap tabs" role="tablist" aria-label="Elige un mundo">
-<button role="tab" id="t-juegos" aria-controls="juegos" aria-selected="true"><b data-en="Games">Juegos</b><span data-en="Why 30 FPS can feel bad">Por qué 30 FPS pueden sentirse mal</span></button>
-<button role="tab" id="t-codigo" aria-controls="codigo" aria-selected="false" tabindex="-1"><b data-en="Code">Código</b><span data-en="Where first-time stutter comes from">De dónde sale el tirón de la primera vez</span></button>
-<button role="tab" id="t-virtual" aria-controls="virtual" aria-selected="false" tabindex="-1"><b data-en="Virtualization">Virtualización</b><span data-en="Turn off a server and watch">Apaga un servidor y mira qué pasa</span></button>
-<button role="tab" id="t-arte" aria-controls="arte" aria-selected="false" tabindex="-1"><b data-en="Art">Arte</b><span data-en="Change the colour, change the mood">Cambia el color, cambia el ánimo</span></button>
+<div class="wrap tabs" role="tablist" aria-label="Pick a world">
+<button role="tab" id="t-juegos" aria-controls="juegos" aria-selected="true"><b data-es="Juegos">Games</b><span data-es="Por qué 30 FPS pueden sentirse mal">Why 30 FPS can feel bad</span></button>
+<button role="tab" id="t-codigo" aria-controls="codigo" aria-selected="false" tabindex="-1"><b data-es="Código">Code</b><span data-es="De dónde sale el tirón de la primera vez">Where first-time stutter comes from</span></button>
+<button role="tab" id="t-virtual" aria-controls="virtual" aria-selected="false" tabindex="-1"><b data-es="Virtualización">Virtualization</b><span data-es="Apaga un servidor y mira qué pasa">Turn off a server and watch</span></button>
+<button role="tab" id="t-arte" aria-controls="arte" aria-selected="false" tabindex="-1"><b data-es="Arte">Art</b><span data-es="Cambia el color, cambia el ánimo">Change the color, change the mood</span></button>
 </div>
 </header>
 
@@ -96,39 +96,39 @@ label{display:grid;gap:2px}input[type=range]{width:100%;height:44px;margin:0;acc
 @media(max-width:520px){.hosts{gap:6px}.host{padding:8px}.vms{grid-template-columns:1fr}.host .btn{font-size:14px}.sw li{font-size:13px}}
 </style>
 <main>
-<section class="wrap stage" aria-label="Mundos">
+<section class="wrap stage" aria-label="Worlds">
 
 <article class="world" id="juegos" role="tabpanel" aria-labelledby="t-juegos">
-<div class="say"><h2 data-en="The same average can feel terrible">El mismo promedio puede sentirse pésimo</h2>
-<p data-en="Both squares run at 30 FPS on average. The top one gets a new frame every 33.3 ms. The bottom one hurries through five frames and then freezes on the sixth.">Los dos cuadrados van a 30 FPS de promedio. El de arriba recibe un cuadro nuevo cada 33,3 ms. El de abajo apura cinco cuadros y se queda pegado en el sexto.</p>
-<p class="key" data-en="That is why I look at frame time before the FPS counter: the average hides the stutter.">Por eso miro el frame-time antes que el contador de FPS: el promedio esconde el tirón.</p></div>
+<div class="say"><h2 data-es="El mismo promedio puede sentirse pésimo">The same average can feel terrible</h2>
+<p data-es="Los dos cuadrados van a 30 FPS de promedio. El de arriba recibe un cuadro nuevo cada 33,3 ms. El de abajo apura cinco cuadros y se queda pegado en el sexto.">Both squares run at 30 FPS on average. The top one gets a new frame every 33.3 ms. The bottom one hurries through five frames and then freezes on the sixth.</p>
+<p class="key" data-es="Por eso miro el frame-time antes que el contador de FPS: el promedio esconde el tirón.">That is why I look at frame time before the FPS counter: the average hides the stutter.</p><p><a href="https://github.com/benjamingalaz/frametime-lab"><span data-es="Llévalo más lejos con">Take it further with</span> frametime-lab</a></p></div>
 <div class="toy">
-<div class="lane"><p><b data-en="Steady">Estable</b><span class="muted" data-en="30 FPS average">30 FPS promedio</span></p><div class="track"><i id="a"></i></div><div class="bars" id="ba"></div></div>
-<div class="lane"><p><b data-en="Uneven">Irregular</b><span class="muted" id="bt"></span></p><div class="track"><i id="b"></i></div><div class="bars" id="bb"></div></div>
-<label for="spike"><span data-en="Size of the stutter">Tamaño del tirón</span><input type="range" id="spike" min="34" max="170" value="120"></label>
+<div class="lane"><p><b data-es="Estable">Steady</b><span class="muted" data-es="30 FPS promedio">30 FPS average</span></p><div class="track"><i id="a"></i></div><div class="bars" id="ba"></div></div>
+<div class="lane"><p><b data-es="Irregular">Uneven</b><span class="muted" id="bt"></span></p><div class="track"><i id="b"></i></div><div class="bars" id="bb"></div></div>
+<label for="spike"><span data-es="Tamaño del tirón">Size of the stutter</span><input type="range" id="spike" min="34" max="170" value="120"></label>
 <div class="row"><button class="btn" id="play"></button></div>
 </div></article>
 
 <article class="world" id="codigo" role="tabpanel" aria-labelledby="t-codigo" hidden>
-<div class="say"><h2 data-en="The first time always costs more">La primera vez siempre cuesta más</h2>
-<p data-en="Each tile is a material in a game. Before drawing it, the graphics card needs its shader compiled. If that happens mid-game, you feel it. Touch one twice.">Cada ficha es un material de un juego. Antes de dibujarlo, la tarjeta gráfica necesita su shader compilado. Si eso pasa en plena partida, se nota. Toca una dos veces.</p>
-<p class="key" data-en="Two ways out: compile before playing, or keep the result in a cache. I enjoy both.">Hay dos salidas: compilar antes de jugar, o guardar el resultado en una caché. A mí me entretienen las dos.</p></div>
+<div class="say"><h2 data-es="La primera vez siempre cuesta más">The first time always costs more</h2>
+<p data-es="Cada ficha es un material de un juego. Antes de dibujarlo, la tarjeta gráfica necesita su shader compilado. Si eso pasa en plena partida, se nota. Toca una dos veces.">Each tile is a material in a game. Before drawing it, the graphics card needs its shader compiled. If that happens mid-game, you feel it. Touch one twice.</p>
+<p class="key" data-es="Hay dos salidas: compilar antes de jugar, o guardar el resultado en una caché. A mí me entretienen las dos.">Two ways out: compile before playing, or keep the result in a cache. I enjoy both.</p></div>
 <div class="toy"><div class="mats" id="mats"></div><div class="bars" id="bc" aria-hidden="true"></div><p id="cs" aria-live="polite"></p>
-<div class="row"><button class="btn" id="pre" data-en="Compile before playing">Compilar antes de jugar</button><button class="btn alt" id="clr" data-en="Clear the cache">Borrar la caché</button></div>
-<p class="muted" data-en="Example times.">Tiempos de ejemplo.</p></div></article>
+<div class="row"><button class="btn" id="pre" data-es="Compilar antes de jugar">Compile before playing</button><button class="btn alt" id="clr" data-es="Borrar la caché">Clear the cache</button></div>
+<p class="muted" data-es="Tiempos de ejemplo.">Example times.</p></div></article>
 
 <article class="world" id="virtual" role="tabpanel" aria-labelledby="t-virtual" hidden>
-<div class="say"><h2 data-en="A server dies. The work goes on">Se cae un servidor. El trabajo sigue</h2>
-<p data-en="Three physical hosts share six virtual machines. Turn one off: high availability restarts its machines on the others. It is a restart, not magic, so there is a short outage.">Tres hosts físicos se reparten seis máquinas virtuales. Apaga uno: la alta disponibilidad reinicia sus máquinas en los otros. Es un reinicio, no magia, así que hay un corte breve.</p>
-<p class="key" data-en="Now turn off a second one. Each host fits four machines, so two are left waiting. That is why spare capacity gets reserved.">Ahora apaga un segundo. En cada host caben cuatro máquinas, así que dos quedan esperando. Por eso se reserva capacidad libre.</p></div>
+<div class="say"><h2 data-es="Se cae un servidor. El trabajo sigue">A server dies. The work goes on</h2>
+<p data-es="Tres hosts físicos se reparten seis máquinas virtuales. Apaga uno: la alta disponibilidad reinicia sus máquinas en los otros. Es un reinicio, no magia, así que hay un corte breve.">Three physical hosts share six virtual machines. Turn one off: high availability restarts its machines on the others. It is a restart, not magic, so there is a short outage.</p>
+<p class="key" data-es="Ahora apaga un segundo. En cada host caben cuatro máquinas, así que dos quedan esperando. Por eso se reserva capacidad libre.">Now turn off a second one. Each host fits four machines, so two are left waiting. That is why spare capacity gets reserved.</p><p><a href="https://github.com/benjamingalaz/cluster-playground"><span data-es="Llévalo más lejos con">Take it further with</span> cluster-playground</a></p></div>
 <div class="toy"><div class="hosts" id="hosts"></div><div class="wait" id="wait"></div><p id="vs" aria-live="polite"></p></div></article>
 
 <article class="world" id="arte" role="tabpanel" aria-labelledby="t-arte" hidden>
-<div class="say"><h2 data-en="Colour tells you how to feel">El color te dice cómo sentirte</h2>
-<p data-en="Two landscapes at the edge of night, drawn with the same idea: flat shapes and few colours. One is cold and makes you look closely. The other is warm and makes you want to stay.">Dos paisajes al borde de la noche con la misma receta: formas planas y pocos colores. Uno es frío y te hace mirar con atención. El otro es cálido y dan ganas de quedarse.</p>
-<p class="key" data-en="The trick of the cold one is the dome: a little copper in all that blue-green, and you know where to look.">El truco del frío es la cúpula: un poco de cobre entre tanto petróleo, y ya sabes dónde mirar.</p></div>
-<div class="toy"><div class="cmp" id="cmp"><img src="img/costa.webp" alt="Playa cálida al atardecer"><img src="img/noche.webp" alt="Observatorio en la cordillera, de noche"></div>
-<label for="hour"><span data-en="Drag to compare">Arrastra para comparar</span><input type="range" id="hour" min="0" max="100" value="45"></label>
+<div class="say"><h2 data-es="El color te dice cómo sentirte">Color tells you how to feel</h2>
+<p data-es="Dos paisajes al borde de la noche con la misma receta: formas planas y pocos colores. Uno es frío y te hace mirar con atención. El otro es cálido y dan ganas de quedarse.">Two landscapes at the edge of night, drawn with the same idea: flat shapes and few colors. One is cold and makes you look closely. The other is warm and makes you want to stay.</p>
+<p class="key" data-es="El truco del frío es la cúpula: un poco de cobre entre tanto petróleo, y ya sabes dónde mirar.">The trick of the cold one is the dome: a little copper in all that blue-green, and you know where to look.</p><p><a href="https://github.com/benjamingalaz/palette-lens"><span data-es="Llévalo más lejos con">Take it further with</span> palette-lens</a></p></div>
+<div class="toy"><div class="cmp" id="cmp"><img src="img/costa.webp" alt="Warm beach at sunset"><img src="img/noche.webp" alt="Observatory in the mountains at night"></div>
+<label for="hour"><span data-es="Arrastra para comparar">Drag to compare</span><input type="range" id="hour" min="0" max="100" value="45"></label>
 <ul class="sw" id="sw"></ul></div></article>
 </section>
 
@@ -146,43 +146,45 @@ footer{padding:40px 0;background:#0c2730}footer .wrap{display:flex;flex-wrap:wra
 @media(max-width:560px){.path ol,.tools .grid{grid-template-columns:1fr}}
 </style>
 <section class="path" id="camino"><div class="wrap">
-<h2 data-en="From drawing pages to finding failures">De dibujar páginas a encontrar fallas</h2>
+<h2 data-es="De dibujar páginas a encontrar fallas">From drawing pages to finding failures</h2>
 <ol>
-<li><time>2023</time><h3 data-en="Web development">Desarrollo web</h3><p data-en="Bootcamp at Coding Dojo: HTML, CSS, Java and Spring Boot. I finished with a full app, login and database included.">Bootcamp en Coding Dojo: HTML, CSS, Java y Spring Boot. Terminé con una app completa, con sesión y base de datos.</p></li>
-<li><time>2024</time><h3 data-en="Support and virtualization">Soporte y virtualización</h3><p data-en="I moved to infrastructure and started writing down the VMware articles that solved cases.">Me pasé a infraestructura y empecé a anotar los artículos de VMware que resolvían casos.</p></li>
-<li><time data-en="Today">Hoy</time><h3 data-en="Complex cases by day, graphics by night">Casos complejos de día, gráficos de noche</h3><p data-en="I triage and solve VMware infrastructure cases. In my own time: Rust, C++ and Direct3D.">Diagnostico y resuelvo casos de infraestructura VMware. En mi tiempo libre: Rust, C++ y Direct3D.</p></li>
+<li><time>2023</time><h3 data-es="Desarrollo web">Web development</h3><p data-es="Bootcamp en Coding Dojo: HTML, CSS, Java y Spring Boot. Terminé con una app completa, con sesión y base de datos.">Bootcamp at Coding Dojo: HTML, CSS, Java and Spring Boot. I finished with a full app, login and database included.</p></li>
+<li><time>2024</time><h3 data-es="Soporte y virtualización">Support and virtualization</h3><p data-es="Me pasé a infraestructura y empecé a anotar los artículos de VMware que resolvían casos.">I moved to infrastructure and started writing down the VMware articles that solved cases.</p></li>
+<li><time data-es="Hoy">Today</time><h3 data-es="Casos complejos de día, gráficos de noche">Complex cases by day, graphics by night</h3><p data-es="Diagnostico y resuelvo casos de infraestructura VMware. En mi tiempo libre: Rust, C++ y Direct3D.">I triage and solve VMware infrastructure cases. In my own time: Rust, C++ and Direct3D.</p></li>
 </ol></div></section>
 
-<section class="tools wrap" id="herramientas"><h2 data-en="What I work and play with">Con qué trabajo y con qué juego</h2>
+<section class="tools wrap" id="herramientas"><h2 data-es="Con qué trabajo y con qué juego">What I work and play with</h2>
 <div class="grid">
-<div><h3 data-en="Virtualization">Virtualización</h3><ul><li>vSphere, vCenter</li><li>vSAN</li><li>NSX</li><li>vSphere Replication, SRM</li><li>Aria Operations</li><li data-en="Learning: Nutanix">Aprendiendo: Nutanix</li></ul></div>
-<div><h3 data-en="Code">Código</h3><ul><li>Rust, C++</li><li>Direct3D</li><li>Shell, Linux</li><li data-en="Before: Java, Spring Boot">Antes: Java, Spring Boot</li></ul></div>
-<div><h3 data-en="Games">Juegos</h3><ul><li data-en="Frame time with RTSS">Frame-time con RTSS</li><li data-en="Texture streaming">Carga de texturas</li><li data-en="Shader caches">Cachés de shaders</li><li data-en="Ciphers and puzzles">Cifrados y acertijos</li></ul></div>
-<div><h3 data-en="Art and sound">Arte y sonido</h3><ul><li data-en="Illustration and palettes">Ilustración y paletas</li><li data-en="Interfaces">Interfaces</li><li data-en="Industrial metal, film scores">Metal industrial, bandas sonoras</li><li data-en="IEMs and DACs">IEM y DAC</li></ul></div>
+<div><h3 data-es="Virtualización">Virtualization</h3><ul><li>vSphere, vCenter</li><li>vSAN</li><li>NSX</li><li>vSphere Replication, SRM</li><li>Aria Operations</li><li data-es="Aprendiendo: Nutanix">Learning: Nutanix</li></ul></div>
+<div><h3 data-es="Código">Code</h3><ul><li>Rust, C++</li><li>Direct3D</li><li>Shell, Linux</li><li data-es="Antes: Java, Spring Boot">Before: Java, Spring Boot</li></ul></div>
+<div><h3 data-es="Juegos">Games</h3><ul><li data-es="Frame-time con RTSS">Frame time with RTSS</li><li data-es="Carga de texturas">Texture streaming</li><li data-es="Cachés de shaders">Shader caches</li><li data-es="Cifrados y acertijos">Ciphers and puzzles</li></ul></div>
+<div><h3 data-es="Arte y sonido">Art and sound</h3><ul><li data-es="Ilustración y paletas">Illustration and palettes</li><li data-es="Interfaces">Interfaces</li><li data-es="Metal industrial, bandas sonoras">Industrial metal, film scores</li><li data-es="IEM y DAC">IEMs and DACs</li></ul></div>
 </div></section>
 
 <section class="repos wrap" id="repos"><h2>Repos</h2><ul>
-<li><a href="https://github.com/benjamingalaz/VMware-Broadcom-KBs"><b>VMware-Broadcom-KBs</b><span data-en="Which official article to open for each vCenter symptom. In Spanish.">Qué artículo oficial abrir según el síntoma de vCenter.</span><span class="muted">Markdown</span></a></li>
-<li><a href="https://github.com/benjamingalaz/lastbeltexam"><b>lastbeltexam</b><span data-en="Ideas Geniales: share ideas and like them. My final Java exam.">Ideas Geniales: publica ideas y dales "Me Gusta". Mi examen final de Java.</span><span class="muted">Spring Boot, MySQL</span></a></li>
-<li><a href="https://github.com/benjamingalaz/firstbeltexam"><b>firstbeltexam</b><span data-en="A corporate page rebuilt from a given design.">Una página corporativa reproducida desde un diseño dado.</span><span class="muted">HTML, CSS</span></a></li>
-<li><a href="https://github.com/benjamingalaz/Blog_ficticio"><b>Blog_ficticio</b><span data-en="One of my first pages, from October 2023.">Una de mis primeras páginas, de octubre de 2023.</span><span class="muted">HTML</span></a></li>
+<li><a href="https://github.com/benjamingalaz/frametime-lab"><b>frametime-lab</b><span data-es="Encuentra el tirón que tu promedio de FPS esconde, desde un registro de frame-time.">Find the stutter your FPS average hides, from a frame-time log.</span><span class="muted">Rust</span></a></li>
+<li><a href="https://github.com/benjamingalaz/cluster-playground"><b>cluster-playground</b><span data-es="Apaga un host y mira qué máquinas virtuales vuelven.">Kill a host and see which virtual machines come back.</span><span class="muted">JavaScript</span></a></li>
+<li><a href="https://github.com/benjamingalaz/palette-lens"><b>palette-lens</b><span data-es="Mira por qué funciona una imagen: paleta, luces y pares legibles.">See why an image works: palette, light structure and readable pairs.</span><span class="muted">JavaScript</span></a></li>
+<li><a href="https://github.com/benjamingalaz/VMware-Broadcom-KBs"><b>VMware-Broadcom-KBs</b><span data-es="Qué artículo oficial abrir según el síntoma de vCenter.">Which official article to open for each vCenter symptom. In Spanish.</span><span class="muted">Markdown</span></a></li>
+<li><a href="https://github.com/benjamingalaz/lastbeltexam"><b>lastbeltexam</b><span data-es="Ideas Geniales: publica ideas y dales &quot;Me Gusta&quot;. Mi examen final de Java.">Ideas Geniales: share ideas and like them. My final Java exam.</span><span class="muted">Spring Boot, MySQL</span></a></li>
+<li><a href="https://github.com/benjamingalaz/firstbeltexam"><b>firstbeltexam</b><span data-es="Una página corporativa reproducida desde un diseño dado.">A corporate page rebuilt from a given design.</span><span class="muted">HTML, CSS</span></a></li>
 </ul></section>
 </main>
-<footer><div class="wrap"><a href="https://github.com/benjamingalaz">github.com/benjamingalaz</a><span class="muted" data-en="Coded without libraries. Illustrations made with Gemini.">Programado sin librerías. Ilustraciones hechas con Gemini.</span></div></footer>
+<footer><div class="wrap"><a href="https://github.com/benjamingalaz">github.com/benjamingalaz</a><span class="muted" data-es="Programado sin librerías. Ilustraciones hechas con Gemini.">Coded without libraries. Illustrations made with Gemini.</span></div></footer>
 
 <script>
 {
 const $=i=>document.getElementById(i), root=document.documentElement;
-let en=false; const T=(es,e)=>en?e:es;
+let en=true; const T=(es,e)=>en?e:es;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const bars=(el,v,max,bad)=>{el.innerHTML=v.map(x=>`<i class="${x>bad?'bad':''}" style="height:${Math.min(100,x/max*100)}%"></i>`).join('')};
 
-/* Pestañas */
+/* Tabs */
 const tabs=[...document.querySelectorAll('[role=tab]')];
 const pick=(t,focus)=>{tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.getAttribute('aria-controls')).hidden=!on});if(focus)t.focus()};
 tabs.forEach((t,i)=>{t.onclick=()=>pick(t);t.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();pick(tabs[(i+d+4)%4],true)}}});
 
-/* Juegos: ciclos de 6 cuadros en 200 ms, o sea 30 FPS de promedio en ambos */
+/* Games: cycles of 6 frames in 200 ms, so both average 30 FPS */
 let run=!still,clock=0,last=0;
 const cyc=()=>{const s=+$('spike').value;return[...Array(5).fill((200-s)/5),s]};
 const shown=(c,t)=>{let k=Math.floor(t/200)*200,r=t-k;for(const f of c){if(r<f)break;r-=f;k+=f}return k};
@@ -193,7 +195,7 @@ const games=()=>{const c=cyc(),s=Math.round(c[5]);bars($('ba'),Array(5).fill(eve
 const tick=now=>{if(run&&!$('juegos').hidden){clock+=Math.min(now-last,100);pos($('a'),shown(even,clock));pos($('b'),shown(cyc(),clock))}last=now;requestAnimationFrame(tick)};
 $('spike').oninput=games;$('play').onclick=()=>{run=!run;games()};requestAnimationFrame(tick);
 
-/* Código */
+/* Code */
 const icon=['M4 20L12 4l8 16z','M4 4h16v16H4z','M12 3a9 9 0 100 18 9 9 0 000-18z','M2 9q5-6 10 0t10 0M2 17q5-6 10 0t10 0','M12 2l9 10-9 10-9-10z','M4 4l16 16M20 4L4 20'];
 let ok=new Set(),log=[],msg=['Nada compilado todavía.','Nothing compiled yet.'];
 $('mats').innerHTML=[...Array(12)].map((_,i)=>`<button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icon[i%6]}"${i>5?' stroke-dasharray="4 3"':''}/></svg></button>`).join('');
@@ -204,7 +206,7 @@ mats.forEach((m,i)=>m.onclick=()=>{const hit=ok.has(i),ms=hit?6:38+i*7%20;log.pu
 $('pre').onclick=()=>{ok=new Set(mats.keys());log=[];msg=['Todo listo antes de entrar. Ahora toca cualquiera.','All ready before you start. Now touch any of them.'];code()};
 $('clr').onclick=()=>{ok.clear();log=[];msg=['Caché vacía. Vuelve a costar.','Empty cache. It costs again.'];code()};
 
-/* Virtualización */
+/* Virtualization */
 let host=[[1,2],[3,4],[5,6]],on=[true,true,true],wait=[],boot=new Set();
 const place=()=>{for(const v of [...wait]){const f=[0,1,2].filter(h=>on[h]&&host[h].length<4).sort((x,y)=>host[x].length-host[y].length)[0];if(f===undefined)break;host[f].push(v);wait.splice(wait.indexOf(v),1);boot.add(v)}};
 const virt=()=>{const vm=v=>`<span class="vm${boot.has(v)?' boot':''}">VM ${v}</span>`;
@@ -215,16 +217,16 @@ let bootT;
 $('hosts').onclick=e=>{const b=e.target.closest('button');if(!b)return;const h=+b.dataset.h;on[h]=!on[h];if(!on[h]){wait.push(...host[h]);host[h].forEach(v=>boot.delete(v));host[h]=[]}place();virt();$('hosts').querySelector(`[data-h="${h}"]`).focus();clearTimeout(bootT);bootT=setTimeout(()=>{boot.clear();virt2()},1500)};
 const virt2=()=>{const f=document.activeElement?.dataset?.h;virt();if(f)$('hosts').querySelector(`[data-h="${f}"]`).focus()};
 
-/* Arte: la muestra de color sigue al paisaje que ocupa más espacio */
+/* Art: the swatches follow whichever landscape takes more space */
 const pals={noche:[['#0f313b','Cielo','Sky'],['#2f5e62','Ladera','Slope'],['#6a9590','Sombra','Shade'],['#dbd7be','Nieve','Snow'],['#dd8a56','Cúpula','Dome']],costa:[['#768aaf','Cielo','Sky'],['#d1939a','Nubes','Haze'],['#f3c2a1','Arena','Sand'],['#806783','Mar','Sea'],['#3f3351','Palmeras','Palms']]};
 const art=()=>{const x=+$('hour').value;$('cmp').style.setProperty('--x',x+'%');$('sw').innerHTML=pals[x>50?'costa':'noche'].map(([c,s,e])=>`<li><i style="background:${c}"></i>${T(s,e)}</li>`).join('')};
 $('hour').oninput=art;
 
-/* Idioma */
-const tr=[...document.querySelectorAll('[data-en]')];tr.forEach(e=>e.dataset.es=e.textContent);
+/* Language */
+const tr=[...document.querySelectorAll('[data-es]')];tr.forEach(e=>e.dataset.en=e.textContent);
 const all=()=>{root.lang=T('es','en');tr.forEach(e=>e.textContent=T(e.dataset.es,e.dataset.en));$('lang').textContent=T('English','Español');$('lang').lang=T('en','es');games();code();virt();art()};
 $('lang').onclick=()=>{en=!en;try{localStorage.setItem('lang',en?'en':'es')}catch{}all()};
-try{en=localStorage.getItem('lang')==='en'}catch{}
+try{en=localStorage.getItem('lang')!=='es'}catch{}
 all();
 }
 </script>

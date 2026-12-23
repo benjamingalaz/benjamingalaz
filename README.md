@@ -15,7 +15,7 @@ That's an observatory up there. Same job, really: stay up late and keep looking 
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="assets/virtualizacion.svg" width="100%" alt="A host fails and its virtual machine restarts on another host"><br><b>Virtualization</b><br>vSphere, vSAN, vCenter. A host dies, the work goes on, and I want to know why it died.</td>
-<td width="50%" valign="top"><img src="assets/arte.svg" width="100%" alt="One frame wiping between a cold mountain night and a warm beach evening"><br><b>Art</b><br>Palettes, light and interfaces. Change the colour and you change the mood.</td>
+<td width="50%" valign="top"><img src="assets/arte.svg" width="100%" alt="One frame wiping between a cold mountain night and a warm beach evening"><br><b>Art</b><br>Palettes, light and interfaces. Change the color and you change the mood.</td>
 </tr>
 </table>
 
@@ -39,5 +39,10 @@ It worked yesterday. Nobody touched anything (they always say that). What do you
 
 ### Save files
 
-- [VMware-Broadcom-KBs](https://github.com/benjamingalaz/VMware-Broadcom-KBs): which official article to open for each vCenter symptom. In Spanish.
-- [lastbeltexam](https://github.com/benjamingalaz/lastbeltexam): level 1. My Java final from 2023, with Spring Boot and MySQL.
+| Repo | What it does |
+| --- | --- |
+| [frametime-lab](https://github.com/benjamingalaz/frametime-lab) | Finds the stutter your FPS average hides. Rust, no dependencies. |
+| [cluster-playground](https://github.com/benjamingalaz/cluster-playground) | Kill a host and see which virtual machines come back. Runs in the browser. |
+| [palette-lens](https://github.com/benjamingalaz/palette-lens) | Shows why an image works: palette, light structure, readable pairs. |
+| [VMware-Broadcom-KBs](https://github.com/benjamingalaz/VMware-Broadcom-KBs) | Which official article to open for each vCenter symptom. In Spanish. |
+| [lastbeltexam](https://github.com/benjamingalaz/lastbeltexam) | Level 1. My Java final from 2023, with Spring Boot and MySQL. |
