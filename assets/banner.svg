@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" role="img" aria-labelledby="t d">
+<title id="t">Tigen: 60 FPS locked, stability first</title>
+<desc id="d">A frame-time graph that starts full of spikes and settles into a flat 16.6 millisecond line.</desc>
+<defs><linearGradient id="g" gradientUnits="userSpaceOnUse" x1="526" y1="0" x2="586" y2="0"><stop offset="0" stop-color="#ff6b57"/><stop offset="1" stop-color="#5ee6a8"/></linearGradient>
+<clipPath id="c"><rect class="r" x="0" y="0" width="1200" height="280"/></clipPath></defs>
+<style>
+text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.r{animation:w 3.2s linear both;transform-origin:0 0}
+@keyframes w{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.r{animation:none}}
+</style>
+<rect width="1200" height="280" rx="14" fill="#10151b"/>
+<g stroke="#222c36" stroke-width="1"><path d="M48 100H1152M48 148H1152M48 244H1152"/></g>
+<path d="M48 196H1152" stroke="#3a4856" stroke-dasharray="4 7"/>
+<text x="48" y="66" font-size="44" font-weight="700" fill="#f1f5f8">Tigen</text>
+<text x="1152" y="62" font-size="20" text-anchor="end" fill="#9fb0bf">60 FPS locked &gt; 144 FPS stuttering</text>
+<g clip-path="url(#c)"><path d="M48.0 193.3 L54.0 197.1 L60.0 192.7 L66.0 200.3 L72.0 140.0 L78.0 115.2 L84.0 201.0 L90.0 198.3 L96.0 191.6 L102.0 194.5 L108.0 192.4 L114.0 200.1 L120.0 189.1 L126.0 200.1 L132.0 191.3 L138.0 193.3 L144.0 197.8 L150.0 91.5 L156.0 125.6 L162.0 190.5 L168.0 193.2 L174.0 189.3 L180.0 196.9 L186.0 193.1 L192.0 192.4 L198.0 192.8 L204.0 202.2 L210.0 190.8 L216.0 201.6 L222.0 201.6 L228.0 113.2 L234.0 123.1 L240.0 190.7 L246.0 193.5 L252.0 195.9 L258.0 194.3 L264.0 200.6 L270.0 198.1 L276.0 189.5 L282.0 196.8 L288.0 190.3 L294.0 191.4 L300.0 194.5 L306.0 128.0 L312.0 115.9 L318.0 196.6 L324.0 98.1 L330.0 199.0 L336.0 202.6 L342.0 202.2 L348.0 196.1 L354.0 197.3 L360.0 194.4 L366.0 195.2 L372.0 202.9 L378.0 190.9 L384.0 145.9 L390.0 128.4 L396.0 189.6 L402.0 195.7 L408.0 189.2 L414.0 202.2 L420.0 202.1 L426.0 197.1 L432.0 199.8 L438.0 199.2 L444.0 191.9 L450.0 190.0 L456.0 194.2 L462.0 131.4 L468.0 116.9 L474.0 196.9 L480.0 189.0 L486.0 193.7 L492.0 197.8 L498.0 100.7 L504.0 199.1 L510.0 195.7 L516.0 193.7 L522.0 201.2 L528.0 193.1 L534.0 192.2 L540.0 123.0 L546.0 129.9 L552.0 192.8 L558.0 196.4 L564.0 195.4 L570.0 196.5 L576.0 196.0 L582.0 195.6 L588.0 195.7 L594.0 196.3 L600.0 196.0 L606.0 195.5 L612.0 195.5 L618.0 195.4 L624.0 196.0 L630.0 196.3 L636.0 195.4 L642.0 196.5 L648.0 196.1 L654.0 196.5 L660.0 195.6 L666.0 195.6 L672.0 196.1 L678.0 196.6 L684.0 195.9 L690.0 195.9 L696.0 196.1 L702.0 195.3 L708.0 195.6 L714.0 195.8 L720.0 196.4 L726.0 195.9 L732.0 196.2 L738.0 195.9 L744.0 196.1 L750.0 196.1 L756.0 195.4 L762.0 196.1 L768.0 195.9 L774.0 196.3 L780.0 195.9 L786.0 195.5 L792.0 195.4 L798.0 196.1 L804.0 196.3 L810.0 196.4 L816.0 195.5 L822.0 195.4 L828.0 195.5 L834.0 196.6 L840.0 196.1 L846.0 195.4 L852.0 196.4 L858.0 196.2 L864.0 196.4 L870.0 195.6 L876.0 196.6 L882.0 195.9 L888.0 196.3 L894.0 195.5 L900.0 196.5 L906.0 196.6 L912.0 196.0 L918.0 196.1 L924.0 195.4 L930.0 196.2 L936.0 196.3 L942.0 196.5 L948.0 196.4 L954.0 195.6 L960.0 196.4 L966.0 196.1 L972.0 195.4 L978.0 195.4 L984.0 195.5 L990.0 195.5 L996.0 196.1 L1002.0 196.0 L1008.0 196.3 L1014.0 196.0 L1020.0 196.1 L1026.0 196.1 L1032.0 195.4 L1038.0 196.0 L1044.0 196.0 L1050.0 195.6 L1056.0 195.6 L1062.0 196.6 L1068.0 195.9 L1074.0 195.4 L1080.0 195.5 L1086.0 196.1 L1092.0 196.6 L1098.0 195.5 L1104.0 196.2 L1110.0 196.1 L1116.0 196.0 L1122.0 195.8 L1128.0 195.6 L1134.0 195.7 L1140.0 195.6 L1146.0 196.4 L1152.0 196.1" fill="none" stroke="url(#g)" stroke-width="2.5" stroke-linejoin="round"/></g>
+<text x="1152" y="180" font-size="18" text-anchor="end" fill="#5ee6a8">16.6 ms</text>
+<text x="48" y="268" font-size="16" fill="#9fb0bf">before</text>
+<text x="1152" y="268" font-size="16" text-anchor="end" fill="#9fb0bf">after</text>
+</svg>
