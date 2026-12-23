@@ -41,10 +41,10 @@ It worked yesterday. Nobody touched anything (they always say that). What do you
 
 ### Save files
 
-| Project | What it does |
+| Repo | What it does |
 | --- | --- |
-| [frametime-lab](https://github.com/benjamingalaz/benjamingalaz/tree/main/frametime-lab) | Finds the stutter your FPS average hides. Rust, no dependencies. |
-| [cluster-playground](https://github.com/benjamingalaz/benjamingalaz/tree/main/docs/cluster-playground) | Kill a host and see which virtual machines come back. [Play it](https://benjamingalaz.github.io/benjamingalaz/cluster-playground/). |
-| [palette-lens](https://github.com/benjamingalaz/benjamingalaz/tree/main/docs/palette-lens) | Shows why an image works: palette, light structure, readable pairs. [Try it](https://benjamingalaz.github.io/benjamingalaz/palette-lens/). |
+| [frametime-lab](https://github.com/benjamingalaz/frametime-lab) | Finds the stutter your FPS average hides. Rust, no dependencies. |
+| [cluster-playground](https://github.com/benjamingalaz/cluster-playground) | Kill a host and see which virtual machines come back. [Play it](https://benjamingalaz.github.io/benjamingalaz/cluster-playground/). |
+| [palette-lens](https://github.com/benjamingalaz/palette-lens) | Shows why an image works: palette, light structure, readable pairs. [Try it](https://benjamingalaz.github.io/benjamingalaz/palette-lens/). |
 | [VMware-Broadcom-KBs](https://github.com/benjamingalaz/VMware-Broadcom-KBs) | Which official article to open for each vCenter symptom. In Spanish. |
 | [lastbeltexam](https://github.com/benjamingalaz/lastbeltexam) | Level 1. My Java final from 2023, with Spring Boot and MySQL. |
