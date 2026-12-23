@@ -1,10 +1,10 @@
-<img src="assets/banner.svg" width="100%" alt="Tigen. Games, code, virtualization and art. Dusk over the Andes, where the ridge is a frame-time graph that settles at 16.6 ms by the sea.">
+<img src="assets/banner.svg" width="100%" alt="Tigen. Games, code, virtualization and art. An observatory in the Andes at blue hour, dome open and lit from inside.">
 
 Hi, I'm **Tigen**, from Santiago, Chile 🇨🇱
 
 By day I chase failures through VMware infrastructure. By night I take PC ports apart, lock them at 60 FPS, and wonder why the shader cache is compiling again.
 
-The ridge up there is a frame-time graph. Spikes in the Andes, flat at the sea. That's the whole job, really.
+That's an observatory up there. Same job, really: stay up late and keep looking until you find the cause.
 
 ### Four things I can't leave alone
 
@@ -15,7 +15,7 @@ The ridge up there is a frame-time graph. Spikes in the Andes, flat at the sea. 
 </tr>
 <tr>
 <td width="50%" valign="top"><img src="assets/virtualizacion.svg" width="100%" alt="A host fails and its virtual machine restarts on another host"><br><b>Virtualization</b><br>vSphere, vSAN, vCenter. A host dies, the work goes on, and I want to know why it died.</td>
-<td width="50%" valign="top"><img src="assets/arte.svg" width="100%" alt="The sun setting behind a mountain ridge"><br><b>Art</b><br>Dusk palettes and interfaces. Everything on this page is drawn in code.</td>
+<td width="50%" valign="top"><img src="assets/arte.svg" width="100%" alt="One frame wiping between a cold mountain night and a warm beach evening"><br><b>Art</b><br>Palettes, light and interfaces. Change the colour and you change the mood.</td>
 </tr>
 </table>
 
